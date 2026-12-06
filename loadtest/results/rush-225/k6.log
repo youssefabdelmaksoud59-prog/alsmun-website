@@ -1,0 +1,40 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{kind:submit}
+    ✓ 'p(95)<10000' p(95)=1.38s
+
+    submission_ok
+    ✓ 'rate>0.98' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    page_ok........................: 100.00% 338 out of 338
+    refresh_duration...............: avg=800.45ms med=842.49ms p(90)=1.1s  p(95)=1.18s p(99)=1.26s max=1.29s
+    submission_duration............: avg=1.15s    med=1.16s    p(90)=1.36s p(95)=1.38s p(99)=1.46s max=1.48s
+    submission_ok..................: 100.00% 225 out of 225
+    submissions....................: 225     3.676407/s
+
+    HTTP
+    http_req_duration..............: avg=908.62ms med=947.99ms p(90)=1.32s p(95)=1.36s p(99)=1.46s max=1.56s
+      { expected_response:true }...: avg=908.62ms med=947.99ms p(90)=1.32s p(95)=1.36s p(99)=1.46s max=1.56s
+      { kind:submit }..............: avg=1.15s    med=1.16s    p(90)=1.36s p(95)=1.38s p(99)=1.46s max=1.48s
+    http_req_failed................: 0.00%   0 out of 563
+    http_reqs......................: 563     9.199187/s
+
+    EXECUTION
+    iteration_duration.............: avg=56.34s   med=56.37s   p(90)=1m0s  p(95)=1m0s  p(99)=1m0s  max=1m1s 
+    iterations.....................: 225     3.676407/s
+    vus............................: 5       min=5          max=225
+    vus_max........................: 225     min=225        max=225
+
+    NETWORK
+    data_received..................: 22 MB   353 kB/s
+    data_sent......................: 962 kB  16 kB/s
+
+
+
+Runner: 4 CPUs
