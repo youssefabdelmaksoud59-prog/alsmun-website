@@ -28,6 +28,8 @@ const submissions = new Counter("submissions");
 const n = (x) => Math.max(1, Math.round(x * SCALE));
 export const options = {
   discardResponseBodies: false,
+  // k6 clears cookies between iterations by default; real chairs stay signed in all day.
+  noCookiesReset: true,
   scenarios: {
     delegates: { executor: "ramping-vus", exec: "delegate", startVUs: 0, stages: [{ duration: RAMP, target: n(450) }, { duration: HOLD, target: n(450) }, { duration: "20s", target: 0 }], gracefulRampDown: "30s" },
     chairs: { executor: "ramping-vus", exec: "chair", startVUs: 0, stages: [{ duration: RAMP, target: n(40) }, { duration: HOLD, target: n(40) }, { duration: "20s", target: 0 }], gracefulRampDown: "30s" },
@@ -36,6 +38,7 @@ export const options = {
   thresholds: {
     page_ok: ["rate>0.99"],
     submission_ok: ["rate>0.98"],
+    chair_action_ok: ["rate>0.98"],
     "http_req_duration{kind:refresh}": ["p(95)<2000"],
     "http_req_duration{kind:submit}": ["p(95)<5000"],
   },
@@ -58,13 +61,16 @@ function stateTree(path) {
   return encodeURIComponent(JSON.stringify(["", { children: node }, null, null, true]));
 }
 function enc(path) {
-  return path.split("/").map((x) => encodeURIComponent(decodeURIComponent(x))).join("/");
+  const [p, q] = path.split("?");
+  return p.split("/").map((x) => encodeURIComponent(decodeURIComponent(x))).join("/") + (q ? `?${q}` : "");
 }
+/** Staff pages bounce to the login page when the session is missing; that counts as a failure. */
+const signedOut = (r) => /\/login\//.test(r.url);
 
 /** A full page load (first visit or reload). */
 function load(path, name) {
   const r = http.get(BASE + enc(path), { headers: baseHeaders, tags: { kind: "page", name } });
-  pageOk.add(r.status === 200);
+  pageOk.add(r.status === 200 && (path.startsWith("/login/") || !signedOut(r)), { name });
   return r;
 }
 /** What router.refresh() and in-app navigation send: an RSC request for the current page. */
@@ -73,7 +79,7 @@ function rsc(path, name) {
     headers: Object.assign({ RSC: "1", "Next-Router-State-Tree": stateTree(path), "Next-Url": path.split("?")[0] }, baseHeaders),
     tags: { kind: "refresh", name },
   });
-  pageOk.add(r.status === 200);
+  pageOk.add(r.status === 200 && !signedOut(r), { name });
   refreshTime.add(r.timings.duration);
   return r;
 }
@@ -99,6 +105,7 @@ function formAction(tpl, path, fields, name) {
 }
 function callAction(tpl, path, args, name) {
   return http.post(BASE + enc(path), JSON.stringify(args), {
+    redirects: 0,
     headers: Object.assign({ "Next-Action": tpl.headers["next-action"], "Content-Type": "text/plain;charset=UTF-8", Accept: "text/x-component", "Next-Router-State-Tree": stateTree(path) }, baseHeaders),
     tags: { kind: "chair_action", name },
   });
@@ -247,7 +254,7 @@ export function chair() {
     while (Date.now() < until && committeeId && delegs.length) {
       think(10, 40);
       const res = callAction(T.addPoi, `${home}/points`, [committeeId, pick(delegs), Math.random() < 0.7 ? "POI" : "SPEECH"], "add-point");
-      chairActionOk.add(res.status === 200 && !res.body.includes('"ok":false'), { action: "point" });
+      chairActionOk.add(res.status === 200 && !res.body.includes('"ok":false') && !signedOut(res), { action: "point" });
     }
   } else if (roll < 0.7) {
     const path = `${home}/amendments`;
@@ -299,7 +306,7 @@ export function secretariat() {
   else {
     // Downloading a committee's score sheet.
     const r = http.get(`${BASE}/api/scores/${encodeURIComponent(pick(COMMITTEES))}/xlsx`, { headers: baseHeaders, tags: { kind: "export", name: "scores-xlsx" } });
-    pageOk.add(r.status === 200);
+    pageOk.add(r.status === 200 && !signedOut(r), { name: "scores-xlsx" });
     think(20, 40);
   }
 }
