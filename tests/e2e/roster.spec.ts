@@ -49,3 +49,16 @@ test("in a committee with no roster, every delegate can type their own delegatio
   const options = await page.getByLabel("Your delegation").locator("option").allInnerTexts();
   expect(options.slice(1)).toEqual(["Egypt", "Germany"]);
 });
+
+test("an unsent resolution survives a page reload on the same device", async ({ page }) => {
+  await page.goto("/delegate/GA/resolutions/submit");
+  await page.getByRole("textbox", { name: "Preambulatory clause 1", exact: true }).fill("Recalling the draft that must not be lost,");
+  await page.getByRole("textbox", { name: "Operative clause 1", exact: true }).fill("Requests autosave;");
+  await page.reload();
+  await expect(page.getByTestId("draft-restored")).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Preambulatory clause 1", exact: true })).toHaveValue("Recalling the draft that must not be lost,");
+  await page.getByRole("button", { name: "Start over" }).click();
+  await expect(page.getByRole("textbox", { name: "Preambulatory clause 1", exact: true })).toHaveValue("");
+  await page.reload();
+  await expect(page.getByTestId("draft-restored")).toHaveCount(0);
+});
