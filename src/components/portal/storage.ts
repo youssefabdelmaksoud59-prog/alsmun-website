@@ -34,3 +34,24 @@ export function addSubmission(s: SavedSubmission) {
   const list = loadSubmissions().filter((x) => x.code !== s.code);
   write(KEY_SUBMISSIONS, [s, ...list].slice(0, 50));
 }
+
+export type ResolutionDraft = { topic: string; coSubmitters: string; pre: string[]; op: string[] };
+const draftKey = (committeeId: string) => `alsmun:draft:resolution:${committeeId}`;
+
+/** The unsent resolution on this device, so a refresh, a locked phone or a lost connection doesn't lose it. */
+export function loadResolutionDraft(committeeId: string): ResolutionDraft | null {
+  const d = read<ResolutionDraft | null>(draftKey(committeeId), null);
+  return d && Array.isArray(d.pre) && Array.isArray(d.op) ? d : null;
+}
+export function saveResolutionDraft(committeeId: string, d: ResolutionDraft) {
+  const empty = !d.topic && !d.coSubmitters && d.pre.every((c) => !c.trim()) && d.op.every((c) => !c.trim());
+  if (empty) clearResolutionDraft(committeeId);
+  else write(draftKey(committeeId), d);
+}
+export function clearResolutionDraft(committeeId: string) {
+  try {
+    window.localStorage.removeItem(draftKey(committeeId));
+  } catch {
+    /* storage unavailable */
+  }
+}
