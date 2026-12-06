@@ -36,6 +36,8 @@ model Committee {
   id        String   @id @default(cuid())
   code      String   @unique
   name      String
+  /// Shown to delegates on the committee page
+  description String @default("")
   /// One agenda topic per line
   topics    String   @default("")
   sortOrder Int      @default(0)
