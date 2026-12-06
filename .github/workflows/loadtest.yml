@@ -1,0 +1,45 @@
+name: Load test
+# Runs when loadtest/run.env changes on a branch other than main. Results are committed back to the branch.
+on:
+  push:
+    branches-ignore: [main]
+    paths: [loadtest/run.env]
+permissions:
+  contents: write
+concurrency: loadtest
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Vercel > Project > Settings > Deployment Protection > Protection Bypass for Automation
+      BYPASS: ${{ secrets.LOADTEST_BYPASS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - name: Install k6
+        run: |
+          curl -sSL https://github.com/grafana/k6/releases/download/v1.4.2/k6-v1.4.2-linux-amd64.tar.gz | tar xz
+          sudo mv k6-v1.4.2-linux-amd64/k6 /usr/local/bin/k6
+      - name: Record server actions from the deployment
+        run: |
+          set -a; . loadtest/run.env; set +a
+          node loadtest/capture.mjs > templates.json
+      - name: Run load test
+        run: |
+          set -a; . loadtest/run.env; set +a
+          ulimit -n 65536
+          OUT=loadtest/results/$RUN_NAME; mkdir -p $OUT
+          k6 run --summary-export $OUT/summary.json --out csv=$OUT/timeline.csv.gz \
+            -e ACTIONS=$PWD/templates.json loadtest/conference.js 2>&1 | tee $OUT/k6.log || true
+          echo "Runner: $(nproc) CPUs" >> $OUT/k6.log
+      - name: Save results to the branch
+        if: always()
+        run: |
+          git config user.name "loadtest-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add loadtest/results
+          git commit -m "Load test results" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
