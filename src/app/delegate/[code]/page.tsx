@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { delegateBase, getCommitteeByCode } from "@/lib/settings";
 import { formatDay, formatTime } from "@/lib/time";
 import { AutoRefresh } from "@/components/auto-refresh";
+import { CommitteeAgenda } from "@/components/committee-agenda";
 
 export const dynamic = "force-dynamic";
 
@@ -55,6 +56,7 @@ export default async function DelegateHub({ params }: { params: Promise<{ code: 
       <div className="pb-6 pt-8 sm:pt-10">
         <p className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-gold-600">Delegate portal</p>
         <h1 className="text-2xl font-bold sm:text-3xl">{committee.name}</h1>
+        {committee.description && <p className="mt-2 max-w-2xl text-[15px] text-slate-600">{committee.description}</p>}
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {actions.map((a) => (
@@ -76,6 +78,8 @@ export default async function DelegateHub({ params }: { params: Promise<{ code: 
         <Link href="/track" className="font-semibold text-navy-700 hover:underline">Check a submission with your tracking code</Link>
         <Link href="/resources" className="font-semibold text-navy-700 hover:underline">Rules, motions &amp; THIMUN guide</Link>
       </div>
+
+      <CommitteeAgenda code={committee.code} topics={committee.topics} className="mt-10 max-w-2xl" />
 
       <section className="mt-10 max-w-2xl" aria-labelledby="up-h">
         <div className="mb-3 flex items-center justify-between">

@@ -46,7 +46,7 @@ test("delegate submits a resolution and it stays hidden until approved", async (
   await page.goto("/delegate/GA/resolutions/submit");
   await expect(page.getByLabel("THIMUN resolution guide").getByText("How a THIMUN resolution is built")).toBeVisible();
   await page.getByLabel("Your delegation").selectOption({ label: "France" });
-  await page.getByLabel("Question of (topic)").selectOption("The question of climate refugees");
+  await page.getByLabel("Question of (topic)").selectOption("Addressing Hidden Forms of Human Trafficking and Strengthening Protection for Vulnerable Populations");
   await page.getByLabel("Co-submitters").fill(`Japan, Kenya ${topicMarker}`);
   await page.getByRole("textbox", { name: "Preambulatory clause 1", exact: true }).fill("Recalling the 1951 Refugee Convention,");
   await page.getByRole("button", { name: "+ Add preambulatory clause" }).click();

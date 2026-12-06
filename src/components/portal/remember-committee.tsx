@@ -21,7 +21,8 @@ export function ContinueCommittee({ committees }: { committees: { code: string; 
   const [last, setLast] = useState<{ code: string; name: string } | null>(null);
   useEffect(() => {
     try {
-      const code = window.localStorage.getItem(KEY);
+      // JA A/B were renamed to JC A/B; phones that remember the old code still get the shortcut.
+      const code = window.localStorage.getItem(KEY)?.replace(/^JA /, "JC ");
       setLast(committees.find((c) => c.code === code) ?? null);
     } catch {
       /* storage unavailable */
