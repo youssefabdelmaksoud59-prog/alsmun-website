@@ -45,6 +45,12 @@ export const options = {
   summaryTrendStats: ["avg", "med", "p(90)", "p(95)", "p(99)", "max"],
 };
 
+// MODE=rush: RUSH_VUS delegates all press submit in the same second (a hard deadline), nothing else.
+if (__ENV.MODE === "rush") {
+  options.scenarios = { rush: { executor: "per-vu-iterations", exec: "rush", vus: Number(__ENV.RUSH_VUS || 150), iterations: 1, maxDuration: "3m" } };
+  options.thresholds = { submission_ok: ["rate>0.98"], "http_req_duration{kind:submit}": ["p(95)<10000"] };
+}
+
 const baseHeaders = __ENV.BYPASS ? { "x-vercel-protection-bypass": __ENV.BYPASS } : {};
 
 /* ── helpers ── */
@@ -171,14 +177,22 @@ export function delegate() {
   else submitResolution(c);
 }
 
-function submitResolution(c) {
+export function rush() {
+  const c = COMMITTEES[exec.vu.idInTest % COMMITTEES.length];
+  const goAt = exec.scenario.startTime + 45000;
+  submitResolution(c, goAt, exec.vu.idInTest % 2 === 0);
+}
+
+function submitResolution(c, goAt, amendmentInstead) {
+  if (amendmentInstead) return submitAmendment(c, goAt);
   const path = `/delegate/${c}/resolutions/submit`;
   const r = rsc(path, "resolution-form");
   const page = load(path, "resolution-form");
   const committeeId = hidden(page.body, "committeeId");
   const delegations = selectOptions(page.body, "delegationId");
   if (!committeeId || !delegations.length) { submitOk.add(false); return; }
-  think(20, 60); // writing (most is drafted beforehand and pasted in)
+  if (goAt) sleep(Math.max(0, (goAt - Date.now()) / 1000));
+  else think(20, 60); // writing (most is drafted beforehand and pasted in)
   const res = formAction(T.submitResolution, path, [
     ["website", ""],
     ["preambulatory", "Recalling the 1951 Refugee Convention,\n\nDeeply concerned by rising displacement,\n\nNoting with regret the lack of funding,"],
@@ -196,14 +210,15 @@ function submitResolution(c) {
   think(5, 15);
 }
 
-function submitAmendment(c) {
+function submitAmendment(c, goAt) {
   const path = `/delegate/${c}/amendments/submit`;
   const page = load(path, "amendment-form");
   const committeeId = hidden(page.body, "committeeId");
   const delegations = selectOptions(page.body, "delegationId");
   const resolutions = selectOptions(page.body, "resolutionId");
   if (!committeeId || !delegations.length || !resolutions.length) { submitOk.add(false); return; }
-  think(20, 50);
+  if (goAt) sleep(Math.max(0, (goAt - Date.now()) / 1000));
+  else think(20, 50);
   const res = formAction(T.submitAmendment, path, [
     ["website", ""],
     ["committeeId", committeeId],
