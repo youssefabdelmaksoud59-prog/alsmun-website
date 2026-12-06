@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { waitForSaves } from "./helpers";
 
 const uid = Date.now().toString(36).slice(-5);
 const GA_CODE = "ga-demo-code";
@@ -164,6 +165,8 @@ test("chair tallies points, undoes one, and totals update", async ({ page }) => 
   await row.getByRole("button", { name: "Add speech for Mexico" }).click();
   await row.getByRole("button", { name: "Add speech for Mexico" }).click();
   await expect(row.getByTestId("points-total")).toHaveText(String(before + 5));
+  // Each tap is saved in turn; the page says when all of them are stored.
+  await waitForSaves(page);
   await page.reload();
   await expect(page.getByTestId("points-row").filter({ hasText: "Mexico" }).getByTestId("points-total")).toHaveText(String(before + 5));
   await page.getByRole("button", { name: "Undo Speech for Mexico" }).first().click();
@@ -180,7 +183,7 @@ test("chair takes attendance", async ({ page }) => {
   await page.getByRole("radio", { name: "Absent: Brazil" }).click();
   await page.getByRole("button", { name: "Mark unmarked present" }).click();
   // Let the three saves finish: reloading mid-request cancels it.
-  await page.waitForLoadState("networkidle");
+  await waitForSaves(page);
   await page.reload();
   await expect(page.getByRole("radio", { name: "Present and voting: France" })).toHaveAttribute("aria-checked", "true");
   await expect(page.getByRole("radio", { name: "Absent: Brazil" })).toHaveAttribute("aria-checked", "true");
