@@ -259,3 +259,12 @@ model CrisisUpdate {
 
   @@index([committeeId, publishAt])
 }
+
+/// One wrong access code. Kept in the database so the limit holds across Vercel's many server instances.
+model FailedCodeAttempt {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+}
