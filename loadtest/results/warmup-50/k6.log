@@ -1,0 +1,1219 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: loadtest/conference.js
+        output: csv (loadtest/results/warmup-50/timeline.csv.gz)
+
+     scenarios: (100.00%) 3 scenarios, 50 max VUs, 3m50s max duration (incl. graceful stop):
+              * chairs: Up to 4 looping VUs for 3m20s over 3 stages (gracefulRampDown: 30s, exec: chair, gracefulStop: 30s)
+              * delegates: Up to 45 looping VUs for 3m20s over 3 stages (gracefulRampDown: 30s, exec: delegate, gracefulStop: 30s)
+              * secretariat: Up to 1 looping VUs for 3m20s over 3 stages (gracefulRampDown: 30s, exec: secretariat, gracefulStop: 30s)
+
+
+running (0m01.0s), 01/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   0% ] 0/4 VUs    0m01.0s/3m20.0s
+delegates     [   0% ] 01/45 VUs  0m01.0s/3m20.0s
+secretariat   [   0% ] 0/1 VUs    0m01.0s/3m20.0s
+
+running (0m02.0s), 02/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   1% ] 0/4 VUs    0m02.0s/3m20.0s
+delegates     [   1% ] 02/45 VUs  0m02.0s/3m20.0s
+secretariat   [   1% ] 0/1 VUs    0m02.0s/3m20.0s
+
+running (0m03.0s), 04/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   1% ] 0/4 VUs    0m03.0s/3m20.0s
+delegates     [   1% ] 04/45 VUs  0m03.0s/3m20.0s
+secretariat   [   1% ] 0/1 VUs    0m03.0s/3m20.0s
+
+running (0m04.0s), 05/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   2% ] 0/4 VUs    0m04.0s/3m20.0s
+delegates     [   2% ] 05/45 VUs  0m04.0s/3m20.0s
+secretariat   [   2% ] 0/1 VUs    0m04.0s/3m20.0s
+
+running (0m05.0s), 07/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   2% ] 0/4 VUs    0m05.0s/3m20.0s
+delegates     [   2% ] 07/45 VUs  0m05.0s/3m20.0s
+secretariat   [   2% ] 0/1 VUs    0m05.0s/3m20.0s
+
+running (0m06.0s), 08/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   3% ] 0/4 VUs    0m06.0s/3m20.0s
+delegates     [   3% ] 08/45 VUs  0m06.0s/3m20.0s
+secretariat   [   3% ] 0/1 VUs    0m06.0s/3m20.0s
+
+running (0m07.0s), 10/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   3% ] 0/4 VUs    0m07.0s/3m20.0s
+delegates     [   3% ] 10/45 VUs  0m07.0s/3m20.0s
+secretariat   [   3% ] 0/1 VUs    0m07.0s/3m20.0s
+
+running (0m08.0s), 12/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   4% ] 1/4 VUs    0m08.0s/3m20.0s
+delegates     [   4% ] 11/45 VUs  0m08.0s/3m20.0s
+secretariat   [   4% ] 0/1 VUs    0m08.0s/3m20.0s
+
+running (0m09.0s), 14/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   4% ] 1/4 VUs    0m09.0s/3m20.0s
+delegates     [   4% ] 13/45 VUs  0m09.0s/3m20.0s
+secretariat   [   4% ] 0/1 VUs    0m09.0s/3m20.0s
+
+running (0m10.0s), 15/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   5% ] 1/4 VUs    0m10.0s/3m20.0s
+delegates     [   5% ] 14/45 VUs  0m10.0s/3m20.0s
+secretariat   [   5% ] 0/1 VUs    0m10.0s/3m20.0s
+
+running (0m11.0s), 17/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   5% ] 1/4 VUs    0m11.0s/3m20.0s
+delegates     [   5% ] 16/45 VUs  0m11.0s/3m20.0s
+secretariat   [   5% ] 0/1 VUs    0m11.0s/3m20.0s
+
+running (0m12.0s), 18/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   6% ] 1/4 VUs    0m12.0s/3m20.0s
+delegates     [   6% ] 17/45 VUs  0m12.0s/3m20.0s
+secretariat   [   6% ] 0/1 VUs    0m12.0s/3m20.0s
+
+running (0m13.0s), 20/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   6% ] 1/4 VUs    0m13.0s/3m20.0s
+delegates     [   6% ] 19/45 VUs  0m13.0s/3m20.0s
+secretariat   [   6% ] 0/1 VUs    0m13.0s/3m20.0s
+
+running (0m14.0s), 21/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   7% ] 1/4 VUs    0m14.0s/3m20.0s
+delegates     [   7% ] 20/45 VUs  0m14.0s/3m20.0s
+secretariat   [   7% ] 0/1 VUs    0m14.0s/3m20.0s
+
+running (0m15.0s), 23/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   7% ] 1/4 VUs    0m15.0s/3m20.0s
+delegates     [   7% ] 22/45 VUs  0m15.0s/3m20.0s
+secretariat   [   7% ] 0/1 VUs    0m15.0s/3m20.0s
+
+running (0m16.0s), 25/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   8% ] 2/4 VUs    0m16.0s/3m20.0s
+delegates     [   8% ] 23/45 VUs  0m16.0s/3m20.0s
+secretariat   [   8% ] 0/1 VUs    0m16.0s/3m20.0s
+
+running (0m17.0s), 27/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   8% ] 2/4 VUs    0m17.0s/3m20.0s
+delegates     [   8% ] 25/45 VUs  0m17.0s/3m20.0s
+secretariat   [   8% ] 0/1 VUs    0m17.0s/3m20.0s
+
+running (0m18.0s), 28/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   9% ] 2/4 VUs    0m18.0s/3m20.0s
+delegates     [   9% ] 26/45 VUs  0m18.0s/3m20.0s
+secretariat   [   9% ] 0/1 VUs    0m18.0s/3m20.0s
+
+running (0m19.0s), 30/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [   9% ] 2/4 VUs    0m19.0s/3m20.0s
+delegates     [   9% ] 28/45 VUs  0m19.0s/3m20.0s
+secretariat   [   9% ] 0/1 VUs    0m19.0s/3m20.0s
+
+running (0m20.0s), 31/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  10% ] 2/4 VUs    0m20.0s/3m20.0s
+delegates     [  10% ] 29/45 VUs  0m20.0s/3m20.0s
+secretariat   [  10% ] 0/1 VUs    0m20.0s/3m20.0s
+
+running (0m21.0s), 33/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  10% ] 2/4 VUs    0m21.0s/3m20.0s
+delegates     [  10% ] 31/45 VUs  0m21.0s/3m20.0s
+secretariat   [  10% ] 0/1 VUs    0m21.0s/3m20.0s
+
+running (0m22.0s), 34/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  11% ] 2/4 VUs    0m22.0s/3m20.0s
+delegates     [  11% ] 32/45 VUs  0m22.0s/3m20.0s
+secretariat   [  11% ] 0/1 VUs    0m22.0s/3m20.0s
+
+running (0m23.0s), 37/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  11% ] 3/4 VUs    0m23.0s/3m20.0s
+delegates     [  11% ] 34/45 VUs  0m23.0s/3m20.0s
+secretariat   [  11% ] 0/1 VUs    0m23.0s/3m20.0s
+
+running (0m24.0s), 38/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  12% ] 3/4 VUs    0m24.0s/3m20.0s
+delegates     [  12% ] 35/45 VUs  0m24.0s/3m20.0s
+secretariat   [  12% ] 0/1 VUs    0m24.0s/3m20.0s
+
+running (0m25.0s), 40/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  12% ] 3/4 VUs    0m25.0s/3m20.0s
+delegates     [  12% ] 37/45 VUs  0m25.0s/3m20.0s
+secretariat   [  12% ] 0/1 VUs    0m25.0s/3m20.0s
+
+running (0m26.0s), 41/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  13% ] 3/4 VUs    0m26.0s/3m20.0s
+delegates     [  13% ] 38/45 VUs  0m26.0s/3m20.0s
+secretariat   [  13% ] 0/1 VUs    0m26.0s/3m20.0s
+
+running (0m27.0s), 43/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  13% ] 3/4 VUs    0m27.0s/3m20.0s
+delegates     [  13% ] 40/45 VUs  0m27.0s/3m20.0s
+secretariat   [  13% ] 0/1 VUs    0m27.0s/3m20.0s
+
+running (0m28.0s), 44/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  14% ] 3/4 VUs    0m28.0s/3m20.0s
+delegates     [  14% ] 41/45 VUs  0m28.0s/3m20.0s
+secretariat   [  14% ] 0/1 VUs    0m28.0s/3m20.0s
+
+running (0m29.0s), 46/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  14% ] 3/4 VUs    0m29.0s/3m20.0s
+delegates     [  14% ] 43/45 VUs  0m29.0s/3m20.0s
+secretariat   [  14% ] 0/1 VUs    0m29.0s/3m20.0s
+
+running (0m30.0s), 47/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  15% ] 3/4 VUs    0m30.0s/3m20.0s
+delegates     [  15% ] 44/45 VUs  0m30.0s/3m20.0s
+secretariat   [  15% ] 0/1 VUs    0m30.0s/3m20.0s
+
+running (0m31.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  15% ] 4/4 VUs    0m31.0s/3m20.0s
+delegates     [  15% ] 45/45 VUs  0m31.0s/3m20.0s
+secretariat   [  15% ] 1/1 VUs    0m31.0s/3m20.0s
+
+running (0m32.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  16% ] 4/4 VUs    0m32.0s/3m20.0s
+delegates     [  16% ] 45/45 VUs  0m32.0s/3m20.0s
+secretariat   [  16% ] 1/1 VUs    0m32.0s/3m20.0s
+
+running (0m33.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  16% ] 4/4 VUs    0m33.0s/3m20.0s
+delegates     [  16% ] 45/45 VUs  0m33.0s/3m20.0s
+secretariat   [  16% ] 1/1 VUs    0m33.0s/3m20.0s
+
+running (0m34.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  17% ] 4/4 VUs    0m34.0s/3m20.0s
+delegates     [  17% ] 45/45 VUs  0m34.0s/3m20.0s
+secretariat   [  17% ] 1/1 VUs    0m34.0s/3m20.0s
+
+running (0m35.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  17% ] 4/4 VUs    0m35.0s/3m20.0s
+delegates     [  17% ] 45/45 VUs  0m35.0s/3m20.0s
+secretariat   [  17% ] 1/1 VUs    0m35.0s/3m20.0s
+
+running (0m36.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  18% ] 4/4 VUs    0m36.0s/3m20.0s
+delegates     [  18% ] 45/45 VUs  0m36.0s/3m20.0s
+secretariat   [  18% ] 1/1 VUs    0m36.0s/3m20.0s
+
+running (0m37.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  18% ] 4/4 VUs    0m37.0s/3m20.0s
+delegates     [  18% ] 45/45 VUs  0m37.0s/3m20.0s
+secretariat   [  18% ] 1/1 VUs    0m37.0s/3m20.0s
+
+running (0m38.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  19% ] 4/4 VUs    0m38.0s/3m20.0s
+delegates     [  19% ] 45/45 VUs  0m38.0s/3m20.0s
+secretariat   [  19% ] 1/1 VUs    0m38.0s/3m20.0s
+
+running (0m39.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  19% ] 4/4 VUs    0m39.0s/3m20.0s
+delegates     [  19% ] 45/45 VUs  0m39.0s/3m20.0s
+secretariat   [  19% ] 1/1 VUs    0m39.0s/3m20.0s
+
+running (0m40.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  20% ] 4/4 VUs    0m40.0s/3m20.0s
+delegates     [  20% ] 45/45 VUs  0m40.0s/3m20.0s
+secretariat   [  20% ] 1/1 VUs    0m40.0s/3m20.0s
+
+running (0m41.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  20% ] 4/4 VUs    0m41.0s/3m20.0s
+delegates     [  20% ] 45/45 VUs  0m41.0s/3m20.0s
+secretariat   [  20% ] 1/1 VUs    0m41.0s/3m20.0s
+
+running (0m42.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  21% ] 4/4 VUs    0m42.0s/3m20.0s
+delegates     [  21% ] 45/45 VUs  0m42.0s/3m20.0s
+secretariat   [  21% ] 1/1 VUs    0m42.0s/3m20.0s
+
+running (0m43.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  21% ] 4/4 VUs    0m43.0s/3m20.0s
+delegates     [  21% ] 45/45 VUs  0m43.0s/3m20.0s
+secretariat   [  21% ] 1/1 VUs    0m43.0s/3m20.0s
+
+running (0m44.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  22% ] 4/4 VUs    0m44.0s/3m20.0s
+delegates     [  22% ] 45/45 VUs  0m44.0s/3m20.0s
+secretariat   [  22% ] 1/1 VUs    0m44.0s/3m20.0s
+
+running (0m45.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  22% ] 4/4 VUs    0m45.0s/3m20.0s
+delegates     [  22% ] 45/45 VUs  0m45.0s/3m20.0s
+secretariat   [  22% ] 1/1 VUs    0m45.0s/3m20.0s
+
+running (0m46.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+chairs        [  23% ] 4/4 VUs    0m46.0s/3m20.0s
+delegates     [  23% ] 45/45 VUs  0m46.0s/3m20.0s
+secretariat   [  23% ] 1/1 VUs    0m46.0s/3m20.0s
+
+running (0m47.0s), 50/50 VUs, 1 complete and 0 interrupted iterations
+chairs        [  23% ] 4/4 VUs    0m47.0s/3m20.0s
+delegates     [  23% ] 45/45 VUs  0m47.0s/3m20.0s
+secretariat   [  23% ] 1/1 VUs    0m47.0s/3m20.0s
+
+running (0m48.0s), 50/50 VUs, 1 complete and 0 interrupted iterations
+chairs        [  24% ] 4/4 VUs    0m48.0s/3m20.0s
+delegates     [  24% ] 45/45 VUs  0m48.0s/3m20.0s
+secretariat   [  24% ] 1/1 VUs    0m48.0s/3m20.0s
+
+running (0m49.0s), 50/50 VUs, 2 complete and 0 interrupted iterations
+chairs        [  24% ] 4/4 VUs    0m49.0s/3m20.0s
+delegates     [  24% ] 45/45 VUs  0m49.0s/3m20.0s
+secretariat   [  24% ] 1/1 VUs    0m49.0s/3m20.0s
+
+running (0m50.0s), 50/50 VUs, 2 complete and 0 interrupted iterations
+chairs        [  25% ] 4/4 VUs    0m50.0s/3m20.0s
+delegates     [  25% ] 45/45 VUs  0m50.0s/3m20.0s
+secretariat   [  25% ] 1/1 VUs    0m50.0s/3m20.0s
+
+running (0m51.0s), 50/50 VUs, 2 complete and 0 interrupted iterations
+chairs        [  25% ] 4/4 VUs    0m51.0s/3m20.0s
+delegates     [  25% ] 45/45 VUs  0m51.0s/3m20.0s
+secretariat   [  25% ] 1/1 VUs    0m51.0s/3m20.0s
+
+running (0m52.0s), 50/50 VUs, 2 complete and 0 interrupted iterations
+chairs        [  26% ] 4/4 VUs    0m52.0s/3m20.0s
+delegates     [  26% ] 45/45 VUs  0m52.0s/3m20.0s
+secretariat   [  26% ] 1/1 VUs    0m52.0s/3m20.0s
+
+running (0m53.0s), 50/50 VUs, 2 complete and 0 interrupted iterations
+chairs        [  26% ] 4/4 VUs    0m53.0s/3m20.0s
+delegates     [  26% ] 45/45 VUs  0m53.0s/3m20.0s
+secretariat   [  26% ] 1/1 VUs    0m53.0s/3m20.0s
+
+running (0m54.0s), 50/50 VUs, 2 complete and 0 interrupted iterations
+chairs        [  27% ] 4/4 VUs    0m54.0s/3m20.0s
+delegates     [  27% ] 45/45 VUs  0m54.0s/3m20.0s
+secretariat   [  27% ] 1/1 VUs    0m54.0s/3m20.0s
+
+running (0m55.0s), 50/50 VUs, 2 complete and 0 interrupted iterations
+chairs        [  27% ] 4/4 VUs    0m55.0s/3m20.0s
+delegates     [  27% ] 45/45 VUs  0m55.0s/3m20.0s
+secretariat   [  27% ] 1/1 VUs    0m55.0s/3m20.0s
+
+running (0m56.0s), 50/50 VUs, 2 complete and 0 interrupted iterations
+chairs        [  28% ] 4/4 VUs    0m56.0s/3m20.0s
+delegates     [  28% ] 45/45 VUs  0m56.0s/3m20.0s
+secretariat   [  28% ] 1/1 VUs    0m56.0s/3m20.0s
+
+running (0m57.0s), 50/50 VUs, 2 complete and 0 interrupted iterations
+chairs        [  28% ] 4/4 VUs    0m57.0s/3m20.0s
+delegates     [  28% ] 45/45 VUs  0m57.0s/3m20.0s
+secretariat   [  28% ] 1/1 VUs    0m57.0s/3m20.0s
+
+running (0m58.0s), 50/50 VUs, 2 complete and 0 interrupted iterations
+chairs        [  29% ] 4/4 VUs    0m58.0s/3m20.0s
+delegates     [  29% ] 45/45 VUs  0m58.0s/3m20.0s
+secretariat   [  29% ] 1/1 VUs    0m58.0s/3m20.0s
+
+running (0m59.0s), 50/50 VUs, 3 complete and 0 interrupted iterations
+chairs        [  29% ] 4/4 VUs    0m59.0s/3m20.0s
+delegates     [  29% ] 45/45 VUs  0m59.0s/3m20.0s
+secretariat   [  29% ] 1/1 VUs    0m59.0s/3m20.0s
+
+running (1m00.0s), 50/50 VUs, 3 complete and 0 interrupted iterations
+chairs        [  30% ] 4/4 VUs    1m00.0s/3m20.0s
+delegates     [  30% ] 45/45 VUs  1m00.0s/3m20.0s
+secretariat   [  30% ] 1/1 VUs    1m00.0s/3m20.0s
+
+running (1m01.0s), 50/50 VUs, 3 complete and 0 interrupted iterations
+chairs        [  30% ] 4/4 VUs    1m01.0s/3m20.0s
+delegates     [  30% ] 45/45 VUs  1m01.0s/3m20.0s
+secretariat   [  30% ] 1/1 VUs    1m01.0s/3m20.0s
+
+running (1m02.0s), 50/50 VUs, 3 complete and 0 interrupted iterations
+chairs        [  31% ] 4/4 VUs    1m02.0s/3m20.0s
+delegates     [  31% ] 45/45 VUs  1m02.0s/3m20.0s
+secretariat   [  31% ] 1/1 VUs    1m02.0s/3m20.0s
+
+running (1m03.0s), 50/50 VUs, 3 complete and 0 interrupted iterations
+chairs        [  31% ] 4/4 VUs    1m03.0s/3m20.0s
+delegates     [  31% ] 45/45 VUs  1m03.0s/3m20.0s
+secretariat   [  31% ] 1/1 VUs    1m03.0s/3m20.0s
+
+running (1m04.0s), 50/50 VUs, 3 complete and 0 interrupted iterations
+chairs        [  32% ] 4/4 VUs    1m04.0s/3m20.0s
+delegates     [  32% ] 45/45 VUs  1m04.0s/3m20.0s
+secretariat   [  32% ] 1/1 VUs    1m04.0s/3m20.0s
+
+running (1m05.0s), 50/50 VUs, 3 complete and 0 interrupted iterations
+chairs        [  32% ] 4/4 VUs    1m05.0s/3m20.0s
+delegates     [  32% ] 45/45 VUs  1m05.0s/3m20.0s
+secretariat   [  32% ] 1/1 VUs    1m05.0s/3m20.0s
+
+running (1m06.0s), 50/50 VUs, 3 complete and 0 interrupted iterations
+chairs        [  33% ] 4/4 VUs    1m06.0s/3m20.0s
+delegates     [  33% ] 45/45 VUs  1m06.0s/3m20.0s
+secretariat   [  33% ] 1/1 VUs    1m06.0s/3m20.0s
+
+running (1m07.0s), 50/50 VUs, 3 complete and 0 interrupted iterations
+chairs        [  33% ] 4/4 VUs    1m07.0s/3m20.0s
+delegates     [  33% ] 45/45 VUs  1m07.0s/3m20.0s
+secretariat   [  33% ] 1/1 VUs    1m07.0s/3m20.0s
+
+running (1m08.0s), 50/50 VUs, 3 complete and 0 interrupted iterations
+chairs        [  34% ] 4/4 VUs    1m08.0s/3m20.0s
+delegates     [  34% ] 45/45 VUs  1m08.0s/3m20.0s
+secretariat   [  34% ] 1/1 VUs    1m08.0s/3m20.0s
+
+running (1m09.0s), 50/50 VUs, 3 complete and 0 interrupted iterations
+chairs        [  34% ] 4/4 VUs    1m09.0s/3m20.0s
+delegates     [  34% ] 45/45 VUs  1m09.0s/3m20.0s
+secretariat   [  34% ] 1/1 VUs    1m09.0s/3m20.0s
+
+running (1m10.0s), 50/50 VUs, 4 complete and 0 interrupted iterations
+chairs        [  35% ] 4/4 VUs    1m10.0s/3m20.0s
+delegates     [  35% ] 45/45 VUs  1m10.0s/3m20.0s
+secretariat   [  35% ] 1/1 VUs    1m10.0s/3m20.0s
+
+running (1m11.0s), 50/50 VUs, 5 complete and 0 interrupted iterations
+chairs        [  35% ] 4/4 VUs    1m11.0s/3m20.0s
+delegates     [  35% ] 45/45 VUs  1m11.0s/3m20.0s
+secretariat   [  35% ] 1/1 VUs    1m11.0s/3m20.0s
+
+running (1m12.0s), 50/50 VUs, 5 complete and 0 interrupted iterations
+chairs        [  36% ] 4/4 VUs    1m12.0s/3m20.0s
+delegates     [  36% ] 45/45 VUs  1m12.0s/3m20.0s
+secretariat   [  36% ] 1/1 VUs    1m12.0s/3m20.0s
+
+running (1m13.0s), 50/50 VUs, 5 complete and 0 interrupted iterations
+chairs        [  36% ] 4/4 VUs    1m13.0s/3m20.0s
+delegates     [  36% ] 45/45 VUs  1m13.0s/3m20.0s
+secretariat   [  36% ] 1/1 VUs    1m13.0s/3m20.0s
+
+running (1m14.0s), 50/50 VUs, 5 complete and 0 interrupted iterations
+chairs        [  37% ] 4/4 VUs    1m14.0s/3m20.0s
+delegates     [  37% ] 45/45 VUs  1m14.0s/3m20.0s
+secretariat   [  37% ] 1/1 VUs    1m14.0s/3m20.0s
+
+running (1m15.0s), 50/50 VUs, 6 complete and 0 interrupted iterations
+chairs        [  37% ] 4/4 VUs    1m15.0s/3m20.0s
+delegates     [  37% ] 45/45 VUs  1m15.0s/3m20.0s
+secretariat   [  37% ] 1/1 VUs    1m15.0s/3m20.0s
+
+running (1m16.0s), 50/50 VUs, 6 complete and 0 interrupted iterations
+chairs        [  38% ] 4/4 VUs    1m16.0s/3m20.0s
+delegates     [  38% ] 45/45 VUs  1m16.0s/3m20.0s
+secretariat   [  38% ] 1/1 VUs    1m16.0s/3m20.0s
+
+running (1m17.0s), 50/50 VUs, 6 complete and 0 interrupted iterations
+chairs        [  38% ] 4/4 VUs    1m17.0s/3m20.0s
+delegates     [  38% ] 45/45 VUs  1m17.0s/3m20.0s
+secretariat   [  38% ] 1/1 VUs    1m17.0s/3m20.0s
+
+running (1m18.0s), 50/50 VUs, 7 complete and 0 interrupted iterations
+chairs        [  39% ] 4/4 VUs    1m18.0s/3m20.0s
+delegates     [  39% ] 45/45 VUs  1m18.0s/3m20.0s
+secretariat   [  39% ] 1/1 VUs    1m18.0s/3m20.0s
+
+running (1m19.0s), 50/50 VUs, 8 complete and 0 interrupted iterations
+chairs        [  39% ] 4/4 VUs    1m19.0s/3m20.0s
+delegates     [  39% ] 45/45 VUs  1m19.0s/3m20.0s
+secretariat   [  39% ] 1/1 VUs    1m19.0s/3m20.0s
+
+running (1m20.0s), 50/50 VUs, 9 complete and 0 interrupted iterations
+chairs        [  40% ] 4/4 VUs    1m20.0s/3m20.0s
+delegates     [  40% ] 45/45 VUs  1m20.0s/3m20.0s
+secretariat   [  40% ] 1/1 VUs    1m20.0s/3m20.0s
+
+running (1m21.0s), 50/50 VUs, 10 complete and 0 interrupted iterations
+chairs        [  40% ] 4/4 VUs    1m21.0s/3m20.0s
+delegates     [  40% ] 45/45 VUs  1m21.0s/3m20.0s
+secretariat   [  40% ] 1/1 VUs    1m21.0s/3m20.0s
+
+running (1m22.0s), 50/50 VUs, 11 complete and 0 interrupted iterations
+chairs        [  41% ] 4/4 VUs    1m22.0s/3m20.0s
+delegates     [  41% ] 45/45 VUs  1m22.0s/3m20.0s
+secretariat   [  41% ] 1/1 VUs    1m22.0s/3m20.0s
+
+running (1m23.0s), 50/50 VUs, 12 complete and 0 interrupted iterations
+chairs        [  41% ] 4/4 VUs    1m23.0s/3m20.0s
+delegates     [  41% ] 45/45 VUs  1m23.0s/3m20.0s
+secretariat   [  41% ] 1/1 VUs    1m23.0s/3m20.0s
+
+running (1m24.0s), 50/50 VUs, 14 complete and 0 interrupted iterations
+chairs        [  42% ] 4/4 VUs    1m24.0s/3m20.0s
+delegates     [  42% ] 45/45 VUs  1m24.0s/3m20.0s
+secretariat   [  42% ] 1/1 VUs    1m24.0s/3m20.0s
+
+running (1m25.0s), 50/50 VUs, 15 complete and 0 interrupted iterations
+chairs        [  42% ] 4/4 VUs    1m25.0s/3m20.0s
+delegates     [  42% ] 45/45 VUs  1m25.0s/3m20.0s
+secretariat   [  42% ] 1/1 VUs    1m25.0s/3m20.0s
+
+running (1m26.0s), 50/50 VUs, 16 complete and 0 interrupted iterations
+chairs        [  43% ] 4/4 VUs    1m26.0s/3m20.0s
+delegates     [  43% ] 45/45 VUs  1m26.0s/3m20.0s
+secretariat   [  43% ] 1/1 VUs    1m26.0s/3m20.0s
+
+running (1m27.0s), 50/50 VUs, 17 complete and 0 interrupted iterations
+chairs        [  43% ] 4/4 VUs    1m27.0s/3m20.0s
+delegates     [  43% ] 45/45 VUs  1m27.0s/3m20.0s
+secretariat   [  43% ] 1/1 VUs    1m27.0s/3m20.0s
+
+running (1m28.0s), 50/50 VUs, 17 complete and 0 interrupted iterations
+chairs        [  44% ] 4/4 VUs    1m28.0s/3m20.0s
+delegates     [  44% ] 45/45 VUs  1m28.0s/3m20.0s
+secretariat   [  44% ] 1/1 VUs    1m28.0s/3m20.0s
+
+running (1m29.0s), 50/50 VUs, 18 complete and 0 interrupted iterations
+chairs        [  44% ] 4/4 VUs    1m29.0s/3m20.0s
+delegates     [  44% ] 45/45 VUs  1m29.0s/3m20.0s
+secretariat   [  44% ] 1/1 VUs    1m29.0s/3m20.0s
+
+running (1m30.0s), 50/50 VUs, 18 complete and 0 interrupted iterations
+chairs        [  45% ] 4/4 VUs    1m30.0s/3m20.0s
+delegates     [  45% ] 45/45 VUs  1m30.0s/3m20.0s
+secretariat   [  45% ] 1/1 VUs    1m30.0s/3m20.0s
+
+running (1m31.0s), 50/50 VUs, 19 complete and 0 interrupted iterations
+chairs        [  45% ] 4/4 VUs    1m31.0s/3m20.0s
+delegates     [  45% ] 45/45 VUs  1m31.0s/3m20.0s
+secretariat   [  45% ] 1/1 VUs    1m31.0s/3m20.0s
+
+running (1m32.0s), 50/50 VUs, 19 complete and 0 interrupted iterations
+chairs        [  46% ] 4/4 VUs    1m32.0s/3m20.0s
+delegates     [  46% ] 45/45 VUs  1m32.0s/3m20.0s
+secretariat   [  46% ] 1/1 VUs    1m32.0s/3m20.0s
+
+running (1m33.0s), 50/50 VUs, 20 complete and 0 interrupted iterations
+chairs        [  46% ] 4/4 VUs    1m33.0s/3m20.0s
+delegates     [  46% ] 45/45 VUs  1m33.0s/3m20.0s
+secretariat   [  46% ] 1/1 VUs    1m33.0s/3m20.0s
+
+running (1m34.0s), 50/50 VUs, 21 complete and 0 interrupted iterations
+chairs        [  47% ] 4/4 VUs    1m34.0s/3m20.0s
+delegates     [  47% ] 45/45 VUs  1m34.0s/3m20.0s
+secretariat   [  47% ] 1/1 VUs    1m34.0s/3m20.0s
+
+running (1m35.0s), 50/50 VUs, 22 complete and 0 interrupted iterations
+chairs        [  47% ] 4/4 VUs    1m35.0s/3m20.0s
+delegates     [  47% ] 45/45 VUs  1m35.0s/3m20.0s
+secretariat   [  47% ] 1/1 VUs    1m35.0s/3m20.0s
+
+running (1m36.0s), 50/50 VUs, 23 complete and 0 interrupted iterations
+chairs        [  48% ] 4/4 VUs    1m36.0s/3m20.0s
+delegates     [  48% ] 45/45 VUs  1m36.0s/3m20.0s
+secretariat   [  48% ] 1/1 VUs    1m36.0s/3m20.0s
+
+running (1m37.0s), 50/50 VUs, 25 complete and 0 interrupted iterations
+chairs        [  48% ] 4/4 VUs    1m37.0s/3m20.0s
+delegates     [  48% ] 45/45 VUs  1m37.0s/3m20.0s
+secretariat   [  48% ] 1/1 VUs    1m37.0s/3m20.0s
+
+running (1m38.0s), 50/50 VUs, 26 complete and 0 interrupted iterations
+chairs        [  49% ] 4/4 VUs    1m38.0s/3m20.0s
+delegates     [  49% ] 45/45 VUs  1m38.0s/3m20.0s
+secretariat   [  49% ] 1/1 VUs    1m38.0s/3m20.0s
+
+running (1m39.0s), 50/50 VUs, 28 complete and 0 interrupted iterations
+chairs        [  49% ] 4/4 VUs    1m39.0s/3m20.0s
+delegates     [  49% ] 45/45 VUs  1m39.0s/3m20.0s
+secretariat   [  49% ] 1/1 VUs    1m39.0s/3m20.0s
+
+running (1m40.0s), 50/50 VUs, 29 complete and 0 interrupted iterations
+chairs        [  50% ] 4/4 VUs    1m40.0s/3m20.0s
+delegates     [  50% ] 45/45 VUs  1m40.0s/3m20.0s
+secretariat   [  50% ] 1/1 VUs    1m40.0s/3m20.0s
+
+running (1m41.0s), 50/50 VUs, 29 complete and 0 interrupted iterations
+chairs        [  50% ] 4/4 VUs    1m41.0s/3m20.0s
+delegates     [  50% ] 45/45 VUs  1m41.0s/3m20.0s
+secretariat   [  50% ] 1/1 VUs    1m41.0s/3m20.0s
+
+running (1m42.0s), 50/50 VUs, 30 complete and 0 interrupted iterations
+chairs        [  51% ] 4/4 VUs    1m42.0s/3m20.0s
+delegates     [  51% ] 45/45 VUs  1m42.0s/3m20.0s
+secretariat   [  51% ] 1/1 VUs    1m42.0s/3m20.0s
+
+running (1m43.0s), 50/50 VUs, 32 complete and 0 interrupted iterations
+chairs        [  51% ] 4/4 VUs    1m43.0s/3m20.0s
+delegates     [  51% ] 45/45 VUs  1m43.0s/3m20.0s
+secretariat   [  51% ] 1/1 VUs    1m43.0s/3m20.0s
+
+running (1m44.0s), 50/50 VUs, 32 complete and 0 interrupted iterations
+chairs        [  52% ] 4/4 VUs    1m44.0s/3m20.0s
+delegates     [  52% ] 45/45 VUs  1m44.0s/3m20.0s
+secretariat   [  52% ] 1/1 VUs    1m44.0s/3m20.0s
+
+running (1m45.0s), 50/50 VUs, 33 complete and 0 interrupted iterations
+chairs        [  52% ] 4/4 VUs    1m45.0s/3m20.0s
+delegates     [  52% ] 45/45 VUs  1m45.0s/3m20.0s
+secretariat   [  52% ] 1/1 VUs    1m45.0s/3m20.0s
+
+running (1m46.0s), 50/50 VUs, 34 complete and 0 interrupted iterations
+chairs        [  53% ] 4/4 VUs    1m46.0s/3m20.0s
+delegates     [  53% ] 45/45 VUs  1m46.0s/3m20.0s
+secretariat   [  53% ] 1/1 VUs    1m46.0s/3m20.0s
+
+running (1m47.0s), 50/50 VUs, 35 complete and 0 interrupted iterations
+chairs        [  53% ] 4/4 VUs    1m47.0s/3m20.0s
+delegates     [  53% ] 45/45 VUs  1m47.0s/3m20.0s
+secretariat   [  53% ] 1/1 VUs    1m47.0s/3m20.0s
+
+running (1m48.0s), 50/50 VUs, 35 complete and 0 interrupted iterations
+chairs        [  54% ] 4/4 VUs    1m48.0s/3m20.0s
+delegates     [  54% ] 45/45 VUs  1m48.0s/3m20.0s
+secretariat   [  54% ] 1/1 VUs    1m48.0s/3m20.0s
+
+running (1m49.0s), 50/50 VUs, 36 complete and 0 interrupted iterations
+chairs        [  54% ] 4/4 VUs    1m49.0s/3m20.0s
+delegates     [  54% ] 45/45 VUs  1m49.0s/3m20.0s
+secretariat   [  54% ] 1/1 VUs    1m49.0s/3m20.0s
+
+running (1m50.0s), 50/50 VUs, 37 complete and 0 interrupted iterations
+chairs        [  55% ] 4/4 VUs    1m50.0s/3m20.0s
+delegates     [  55% ] 45/45 VUs  1m50.0s/3m20.0s
+secretariat   [  55% ] 1/1 VUs    1m50.0s/3m20.0s
+
+running (1m51.0s), 50/50 VUs, 37 complete and 0 interrupted iterations
+chairs        [  55% ] 4/4 VUs    1m51.0s/3m20.0s
+delegates     [  55% ] 45/45 VUs  1m51.0s/3m20.0s
+secretariat   [  55% ] 1/1 VUs    1m51.0s/3m20.0s
+
+running (1m52.0s), 50/50 VUs, 37 complete and 0 interrupted iterations
+chairs        [  56% ] 4/4 VUs    1m52.0s/3m20.0s
+delegates     [  56% ] 45/45 VUs  1m52.0s/3m20.0s
+secretariat   [  56% ] 1/1 VUs    1m52.0s/3m20.0s
+
+running (1m53.0s), 50/50 VUs, 37 complete and 0 interrupted iterations
+chairs        [  56% ] 4/4 VUs    1m53.0s/3m20.0s
+delegates     [  56% ] 45/45 VUs  1m53.0s/3m20.0s
+secretariat   [  56% ] 1/1 VUs    1m53.0s/3m20.0s
+
+running (1m54.0s), 50/50 VUs, 37 complete and 0 interrupted iterations
+chairs        [  57% ] 4/4 VUs    1m54.0s/3m20.0s
+delegates     [  57% ] 45/45 VUs  1m54.0s/3m20.0s
+secretariat   [  57% ] 1/1 VUs    1m54.0s/3m20.0s
+
+running (1m55.0s), 50/50 VUs, 37 complete and 0 interrupted iterations
+chairs        [  57% ] 4/4 VUs    1m55.0s/3m20.0s
+delegates     [  57% ] 45/45 VUs  1m55.0s/3m20.0s
+secretariat   [  57% ] 1/1 VUs    1m55.0s/3m20.0s
+
+running (1m56.0s), 50/50 VUs, 38 complete and 0 interrupted iterations
+chairs        [  58% ] 4/4 VUs    1m56.0s/3m20.0s
+delegates     [  58% ] 45/45 VUs  1m56.0s/3m20.0s
+secretariat   [  58% ] 1/1 VUs    1m56.0s/3m20.0s
+
+running (1m57.0s), 50/50 VUs, 39 complete and 0 interrupted iterations
+chairs        [  58% ] 4/4 VUs    1m57.0s/3m20.0s
+delegates     [  58% ] 45/45 VUs  1m57.0s/3m20.0s
+secretariat   [  58% ] 1/1 VUs    1m57.0s/3m20.0s
+
+running (1m58.0s), 50/50 VUs, 40 complete and 0 interrupted iterations
+chairs        [  59% ] 4/4 VUs    1m58.0s/3m20.0s
+delegates     [  59% ] 45/45 VUs  1m58.0s/3m20.0s
+secretariat   [  59% ] 1/1 VUs    1m58.0s/3m20.0s
+
+running (1m59.0s), 50/50 VUs, 40 complete and 0 interrupted iterations
+chairs        [  59% ] 4/4 VUs    1m59.0s/3m20.0s
+delegates     [  59% ] 45/45 VUs  1m59.0s/3m20.0s
+secretariat   [  59% ] 1/1 VUs    1m59.0s/3m20.0s
+
+running (2m00.0s), 50/50 VUs, 41 complete and 0 interrupted iterations
+chairs        [  60% ] 4/4 VUs    2m00.0s/3m20.0s
+delegates     [  60% ] 45/45 VUs  2m00.0s/3m20.0s
+secretariat   [  60% ] 1/1 VUs    2m00.0s/3m20.0s
+
+running (2m01.0s), 50/50 VUs, 41 complete and 0 interrupted iterations
+chairs        [  60% ] 4/4 VUs    2m01.0s/3m20.0s
+delegates     [  60% ] 45/45 VUs  2m01.0s/3m20.0s
+secretariat   [  60% ] 1/1 VUs    2m01.0s/3m20.0s
+
+running (2m02.0s), 50/50 VUs, 42 complete and 0 interrupted iterations
+chairs        [  61% ] 4/4 VUs    2m02.0s/3m20.0s
+delegates     [  61% ] 45/45 VUs  2m02.0s/3m20.0s
+secretariat   [  61% ] 1/1 VUs    2m02.0s/3m20.0s
+
+running (2m03.0s), 50/50 VUs, 42 complete and 0 interrupted iterations
+chairs        [  61% ] 4/4 VUs    2m03.0s/3m20.0s
+delegates     [  61% ] 45/45 VUs  2m03.0s/3m20.0s
+secretariat   [  61% ] 1/1 VUs    2m03.0s/3m20.0s
+
+running (2m04.0s), 50/50 VUs, 43 complete and 0 interrupted iterations
+chairs        [  62% ] 4/4 VUs    2m04.0s/3m20.0s
+delegates     [  62% ] 45/45 VUs  2m04.0s/3m20.0s
+secretariat   [  62% ] 1/1 VUs    2m04.0s/3m20.0s
+
+running (2m05.0s), 50/50 VUs, 44 complete and 0 interrupted iterations
+chairs        [  62% ] 4/4 VUs    2m05.0s/3m20.0s
+delegates     [  62% ] 45/45 VUs  2m05.0s/3m20.0s
+secretariat   [  62% ] 1/1 VUs    2m05.0s/3m20.0s
+
+running (2m06.0s), 50/50 VUs, 45 complete and 0 interrupted iterations
+chairs        [  63% ] 4/4 VUs    2m06.0s/3m20.0s
+delegates     [  63% ] 45/45 VUs  2m06.0s/3m20.0s
+secretariat   [  63% ] 1/1 VUs    2m06.0s/3m20.0s
+
+running (2m07.0s), 50/50 VUs, 45 complete and 0 interrupted iterations
+chairs        [  63% ] 4/4 VUs    2m07.0s/3m20.0s
+delegates     [  63% ] 45/45 VUs  2m07.0s/3m20.0s
+secretariat   [  63% ] 1/1 VUs    2m07.0s/3m20.0s
+
+running (2m08.0s), 50/50 VUs, 45 complete and 0 interrupted iterations
+chairs        [  64% ] 4/4 VUs    2m08.0s/3m20.0s
+delegates     [  64% ] 45/45 VUs  2m08.0s/3m20.0s
+secretariat   [  64% ] 1/1 VUs    2m08.0s/3m20.0s
+
+running (2m09.0s), 50/50 VUs, 46 complete and 0 interrupted iterations
+chairs        [  64% ] 4/4 VUs    2m09.0s/3m20.0s
+delegates     [  64% ] 45/45 VUs  2m09.0s/3m20.0s
+secretariat   [  64% ] 1/1 VUs    2m09.0s/3m20.0s
+
+running (2m10.0s), 50/50 VUs, 49 complete and 0 interrupted iterations
+chairs        [  65% ] 4/4 VUs    2m10.0s/3m20.0s
+delegates     [  65% ] 45/45 VUs  2m10.0s/3m20.0s
+secretariat   [  65% ] 1/1 VUs    2m10.0s/3m20.0s
+
+running (2m11.0s), 50/50 VUs, 49 complete and 0 interrupted iterations
+chairs        [  65% ] 4/4 VUs    2m11.0s/3m20.0s
+delegates     [  65% ] 45/45 VUs  2m11.0s/3m20.0s
+secretariat   [  65% ] 1/1 VUs    2m11.0s/3m20.0s
+
+running (2m12.0s), 50/50 VUs, 49 complete and 0 interrupted iterations
+chairs        [  66% ] 4/4 VUs    2m12.0s/3m20.0s
+delegates     [  66% ] 45/45 VUs  2m12.0s/3m20.0s
+secretariat   [  66% ] 1/1 VUs    2m12.0s/3m20.0s
+
+running (2m13.0s), 50/50 VUs, 50 complete and 0 interrupted iterations
+chairs        [  66% ] 4/4 VUs    2m13.0s/3m20.0s
+delegates     [  66% ] 45/45 VUs  2m13.0s/3m20.0s
+secretariat   [  66% ] 1/1 VUs    2m13.0s/3m20.0s
+
+running (2m14.0s), 50/50 VUs, 50 complete and 0 interrupted iterations
+chairs        [  67% ] 4/4 VUs    2m14.0s/3m20.0s
+delegates     [  67% ] 45/45 VUs  2m14.0s/3m20.0s
+secretariat   [  67% ] 1/1 VUs    2m14.0s/3m20.0s
+
+running (2m15.0s), 50/50 VUs, 51 complete and 0 interrupted iterations
+chairs        [  67% ] 4/4 VUs    2m15.0s/3m20.0s
+delegates     [  67% ] 45/45 VUs  2m15.0s/3m20.0s
+secretariat   [  67% ] 1/1 VUs    2m15.0s/3m20.0s
+
+running (2m16.0s), 50/50 VUs, 51 complete and 0 interrupted iterations
+chairs        [  68% ] 4/4 VUs    2m16.0s/3m20.0s
+delegates     [  68% ] 45/45 VUs  2m16.0s/3m20.0s
+secretariat   [  68% ] 1/1 VUs    2m16.0s/3m20.0s
+
+running (2m17.0s), 50/50 VUs, 53 complete and 0 interrupted iterations
+chairs        [  68% ] 4/4 VUs    2m17.0s/3m20.0s
+delegates     [  68% ] 45/45 VUs  2m17.0s/3m20.0s
+secretariat   [  68% ] 1/1 VUs    2m17.0s/3m20.0s
+
+running (2m18.0s), 50/50 VUs, 54 complete and 0 interrupted iterations
+chairs        [  69% ] 4/4 VUs    2m18.0s/3m20.0s
+delegates     [  69% ] 45/45 VUs  2m18.0s/3m20.0s
+secretariat   [  69% ] 1/1 VUs    2m18.0s/3m20.0s
+
+running (2m19.0s), 50/50 VUs, 54 complete and 0 interrupted iterations
+chairs        [  69% ] 4/4 VUs    2m19.0s/3m20.0s
+delegates     [  69% ] 45/45 VUs  2m19.0s/3m20.0s
+secretariat   [  69% ] 1/1 VUs    2m19.0s/3m20.0s
+
+running (2m20.0s), 50/50 VUs, 54 complete and 0 interrupted iterations
+chairs        [  70% ] 4/4 VUs    2m20.0s/3m20.0s
+delegates     [  70% ] 45/45 VUs  2m20.0s/3m20.0s
+secretariat   [  70% ] 1/1 VUs    2m20.0s/3m20.0s
+
+running (2m21.0s), 50/50 VUs, 54 complete and 0 interrupted iterations
+chairs        [  70% ] 4/4 VUs    2m21.0s/3m20.0s
+delegates     [  70% ] 45/45 VUs  2m21.0s/3m20.0s
+secretariat   [  70% ] 1/1 VUs    2m21.0s/3m20.0s
+
+running (2m22.0s), 50/50 VUs, 54 complete and 0 interrupted iterations
+chairs        [  71% ] 4/4 VUs    2m22.0s/3m20.0s
+delegates     [  71% ] 45/45 VUs  2m22.0s/3m20.0s
+secretariat   [  71% ] 1/1 VUs    2m22.0s/3m20.0s
+
+running (2m23.0s), 50/50 VUs, 55 complete and 0 interrupted iterations
+chairs        [  71% ] 4/4 VUs    2m23.0s/3m20.0s
+delegates     [  71% ] 45/45 VUs  2m23.0s/3m20.0s
+secretariat   [  71% ] 1/1 VUs    2m23.0s/3m20.0s
+
+running (2m24.0s), 50/50 VUs, 55 complete and 0 interrupted iterations
+chairs        [  72% ] 4/4 VUs    2m24.0s/3m20.0s
+delegates     [  72% ] 45/45 VUs  2m24.0s/3m20.0s
+secretariat   [  72% ] 1/1 VUs    2m24.0s/3m20.0s
+
+running (2m25.0s), 50/50 VUs, 57 complete and 0 interrupted iterations
+chairs        [  72% ] 4/4 VUs    2m25.0s/3m20.0s
+delegates     [  72% ] 45/45 VUs  2m25.0s/3m20.0s
+secretariat   [  72% ] 1/1 VUs    2m25.0s/3m20.0s
+
+running (2m26.0s), 50/50 VUs, 57 complete and 0 interrupted iterations
+chairs        [  73% ] 4/4 VUs    2m26.0s/3m20.0s
+delegates     [  73% ] 45/45 VUs  2m26.0s/3m20.0s
+secretariat   [  73% ] 1/1 VUs    2m26.0s/3m20.0s
+
+running (2m27.0s), 50/50 VUs, 57 complete and 0 interrupted iterations
+chairs        [  73% ] 4/4 VUs    2m27.0s/3m20.0s
+delegates     [  73% ] 45/45 VUs  2m27.0s/3m20.0s
+secretariat   [  73% ] 1/1 VUs    2m27.0s/3m20.0s
+
+running (2m28.0s), 50/50 VUs, 57 complete and 0 interrupted iterations
+chairs        [  74% ] 4/4 VUs    2m28.0s/3m20.0s
+delegates     [  74% ] 45/45 VUs  2m28.0s/3m20.0s
+secretariat   [  74% ] 1/1 VUs    2m28.0s/3m20.0s
+
+running (2m29.0s), 50/50 VUs, 58 complete and 0 interrupted iterations
+chairs        [  74% ] 4/4 VUs    2m29.0s/3m20.0s
+delegates     [  74% ] 45/45 VUs  2m29.0s/3m20.0s
+secretariat   [  74% ] 1/1 VUs    2m29.0s/3m20.0s
+
+running (2m30.0s), 50/50 VUs, 58 complete and 0 interrupted iterations
+chairs        [  75% ] 4/4 VUs    2m30.0s/3m20.0s
+delegates     [  75% ] 45/45 VUs  2m30.0s/3m20.0s
+secretariat   [  75% ] 1/1 VUs    2m30.0s/3m20.0s
+
+running (2m31.0s), 50/50 VUs, 59 complete and 0 interrupted iterations
+chairs        [  75% ] 4/4 VUs    2m31.0s/3m20.0s
+delegates     [  75% ] 45/45 VUs  2m31.0s/3m20.0s
+secretariat   [  75% ] 1/1 VUs    2m31.0s/3m20.0s
+
+running (2m32.0s), 50/50 VUs, 59 complete and 0 interrupted iterations
+chairs        [  76% ] 4/4 VUs    2m32.0s/3m20.0s
+delegates     [  76% ] 45/45 VUs  2m32.0s/3m20.0s
+secretariat   [  76% ] 1/1 VUs    2m32.0s/3m20.0s
+
+running (2m33.0s), 50/50 VUs, 61 complete and 0 interrupted iterations
+chairs        [  76% ] 4/4 VUs    2m33.0s/3m20.0s
+delegates     [  76% ] 45/45 VUs  2m33.0s/3m20.0s
+secretariat   [  76% ] 1/1 VUs    2m33.0s/3m20.0s
+
+running (2m34.0s), 50/50 VUs, 62 complete and 0 interrupted iterations
+chairs        [  77% ] 4/4 VUs    2m34.0s/3m20.0s
+delegates     [  77% ] 45/45 VUs  2m34.0s/3m20.0s
+secretariat   [  77% ] 1/1 VUs    2m34.0s/3m20.0s
+
+running (2m35.0s), 50/50 VUs, 62 complete and 0 interrupted iterations
+chairs        [  77% ] 4/4 VUs    2m35.0s/3m20.0s
+delegates     [  77% ] 45/45 VUs  2m35.0s/3m20.0s
+secretariat   [  77% ] 1/1 VUs    2m35.0s/3m20.0s
+
+running (2m36.0s), 50/50 VUs, 63 complete and 0 interrupted iterations
+chairs        [  78% ] 4/4 VUs    2m36.0s/3m20.0s
+delegates     [  78% ] 45/45 VUs  2m36.0s/3m20.0s
+secretariat   [  78% ] 1/1 VUs    2m36.0s/3m20.0s
+
+running (2m37.0s), 50/50 VUs, 65 complete and 0 interrupted iterations
+chairs        [  78% ] 4/4 VUs    2m37.0s/3m20.0s
+delegates     [  78% ] 45/45 VUs  2m37.0s/3m20.0s
+secretariat   [  78% ] 1/1 VUs    2m37.0s/3m20.0s
+
+running (2m38.0s), 50/50 VUs, 67 complete and 0 interrupted iterations
+chairs        [  79% ] 4/4 VUs    2m38.0s/3m20.0s
+delegates     [  79% ] 45/45 VUs  2m38.0s/3m20.0s
+secretariat   [  79% ] 1/1 VUs    2m38.0s/3m20.0s
+
+running (2m39.0s), 50/50 VUs, 68 complete and 0 interrupted iterations
+chairs        [  79% ] 4/4 VUs    2m39.0s/3m20.0s
+delegates     [  79% ] 45/45 VUs  2m39.0s/3m20.0s
+secretariat   [  79% ] 1/1 VUs    2m39.0s/3m20.0s
+
+running (2m40.0s), 50/50 VUs, 69 complete and 0 interrupted iterations
+chairs        [  80% ] 4/4 VUs    2m40.0s/3m20.0s
+delegates     [  80% ] 45/45 VUs  2m40.0s/3m20.0s
+secretariat   [  80% ] 1/1 VUs    2m40.0s/3m20.0s
+
+running (2m41.0s), 50/50 VUs, 70 complete and 0 interrupted iterations
+chairs        [  80% ] 4/4 VUs    2m41.0s/3m20.0s
+delegates     [  80% ] 45/45 VUs  2m41.0s/3m20.0s
+secretariat   [  80% ] 1/1 VUs    2m41.0s/3m20.0s
+
+running (2m42.0s), 50/50 VUs, 72 complete and 0 interrupted iterations
+chairs        [  81% ] 4/4 VUs    2m42.0s/3m20.0s
+delegates     [  81% ] 45/45 VUs  2m42.0s/3m20.0s
+secretariat   [  81% ] 1/1 VUs    2m42.0s/3m20.0s
+
+running (2m43.0s), 50/50 VUs, 72 complete and 0 interrupted iterations
+chairs        [  81% ] 4/4 VUs    2m43.0s/3m20.0s
+delegates     [  81% ] 45/45 VUs  2m43.0s/3m20.0s
+secretariat   [  81% ] 1/1 VUs    2m43.0s/3m20.0s
+
+running (2m44.0s), 50/50 VUs, 73 complete and 0 interrupted iterations
+chairs        [  82% ] 4/4 VUs    2m44.0s/3m20.0s
+delegates     [  82% ] 45/45 VUs  2m44.0s/3m20.0s
+secretariat   [  82% ] 1/1 VUs    2m44.0s/3m20.0s
+
+running (2m45.0s), 50/50 VUs, 75 complete and 0 interrupted iterations
+chairs        [  82% ] 4/4 VUs    2m45.0s/3m20.0s
+delegates     [  82% ] 45/45 VUs  2m45.0s/3m20.0s
+secretariat   [  82% ] 1/1 VUs    2m45.0s/3m20.0s
+
+running (2m46.0s), 50/50 VUs, 75 complete and 0 interrupted iterations
+chairs        [  83% ] 4/4 VUs    2m46.0s/3m20.0s
+delegates     [  83% ] 45/45 VUs  2m46.0s/3m20.0s
+secretariat   [  83% ] 1/1 VUs    2m46.0s/3m20.0s
+
+running (2m47.0s), 50/50 VUs, 77 complete and 0 interrupted iterations
+chairs        [  83% ] 4/4 VUs    2m47.0s/3m20.0s
+delegates     [  83% ] 45/45 VUs  2m47.0s/3m20.0s
+secretariat   [  83% ] 1/1 VUs    2m47.0s/3m20.0s
+
+running (2m48.0s), 50/50 VUs, 78 complete and 0 interrupted iterations
+chairs        [  84% ] 4/4 VUs    2m48.0s/3m20.0s
+delegates     [  84% ] 45/45 VUs  2m48.0s/3m20.0s
+secretariat   [  84% ] 1/1 VUs    2m48.0s/3m20.0s
+
+running (2m49.0s), 50/50 VUs, 78 complete and 0 interrupted iterations
+chairs        [  84% ] 4/4 VUs    2m49.0s/3m20.0s
+delegates     [  84% ] 45/45 VUs  2m49.0s/3m20.0s
+secretariat   [  84% ] 1/1 VUs    2m49.0s/3m20.0s
+
+running (2m50.0s), 50/50 VUs, 79 complete and 0 interrupted iterations
+chairs        [  85% ] 4/4 VUs    2m50.0s/3m20.0s
+delegates     [  85% ] 45/45 VUs  2m50.0s/3m20.0s
+secretariat   [  85% ] 1/1 VUs    2m50.0s/3m20.0s
+
+running (2m51.0s), 50/50 VUs, 80 complete and 0 interrupted iterations
+chairs        [  85% ] 4/4 VUs    2m51.0s/3m20.0s
+delegates     [  85% ] 45/45 VUs  2m51.0s/3m20.0s
+secretariat   [  85% ] 1/1 VUs    2m51.0s/3m20.0s
+
+running (2m52.0s), 50/50 VUs, 80 complete and 0 interrupted iterations
+chairs        [  86% ] 4/4 VUs    2m52.0s/3m20.0s
+delegates     [  86% ] 45/45 VUs  2m52.0s/3m20.0s
+secretariat   [  86% ] 1/1 VUs    2m52.0s/3m20.0s
+
+running (2m53.0s), 50/50 VUs, 82 complete and 0 interrupted iterations
+chairs        [  86% ] 4/4 VUs    2m53.0s/3m20.0s
+delegates     [  86% ] 45/45 VUs  2m53.0s/3m20.0s
+secretariat   [  86% ] 1/1 VUs    2m53.0s/3m20.0s
+
+running (2m54.0s), 50/50 VUs, 82 complete and 0 interrupted iterations
+chairs        [  87% ] 4/4 VUs    2m54.0s/3m20.0s
+delegates     [  87% ] 45/45 VUs  2m54.0s/3m20.0s
+secretariat   [  87% ] 1/1 VUs    2m54.0s/3m20.0s
+
+running (2m55.0s), 50/50 VUs, 82 complete and 0 interrupted iterations
+chairs        [  87% ] 4/4 VUs    2m55.0s/3m20.0s
+delegates     [  87% ] 45/45 VUs  2m55.0s/3m20.0s
+secretariat   [  87% ] 1/1 VUs    2m55.0s/3m20.0s
+
+running (2m56.0s), 50/50 VUs, 83 complete and 0 interrupted iterations
+chairs        [  88% ] 4/4 VUs    2m56.0s/3m20.0s
+delegates     [  88% ] 45/45 VUs  2m56.0s/3m20.0s
+secretariat   [  88% ] 1/1 VUs    2m56.0s/3m20.0s
+
+running (2m57.0s), 50/50 VUs, 83 complete and 0 interrupted iterations
+chairs        [  88% ] 4/4 VUs    2m57.0s/3m20.0s
+delegates     [  88% ] 45/45 VUs  2m57.0s/3m20.0s
+secretariat   [  88% ] 1/1 VUs    2m57.0s/3m20.0s
+
+running (2m58.0s), 50/50 VUs, 83 complete and 0 interrupted iterations
+chairs        [  89% ] 4/4 VUs    2m58.0s/3m20.0s
+delegates     [  89% ] 45/45 VUs  2m58.0s/3m20.0s
+secretariat   [  89% ] 1/1 VUs    2m58.0s/3m20.0s
+
+running (2m59.0s), 50/50 VUs, 83 complete and 0 interrupted iterations
+chairs        [  89% ] 4/4 VUs    2m59.0s/3m20.0s
+delegates     [  89% ] 45/45 VUs  2m59.0s/3m20.0s
+secretariat   [  89% ] 1/1 VUs    2m59.0s/3m20.0s
+
+running (3m00.0s), 50/50 VUs, 84 complete and 0 interrupted iterations
+chairs        [  90% ] 4/4 VUs    3m00.0s/3m20.0s
+delegates     [  90% ] 45/45 VUs  3m00.0s/3m20.0s
+secretariat   [  90% ] 1/1 VUs    3m00.0s/3m20.0s
+
+running (3m01.0s), 50/50 VUs, 86 complete and 0 interrupted iterations
+chairs        [  90% ] 4/4 VUs    3m01.0s/3m20.0s
+delegates     [  90% ] 45/45 VUs  3m01.0s/3m20.0s
+secretariat   [  90% ] 1/1 VUs    3m01.0s/3m20.0s
+
+running (3m02.0s), 50/50 VUs, 86 complete and 0 interrupted iterations
+chairs        [  91% ] 4/4 VUs    3m02.0s/3m20.0s
+delegates     [  91% ] 45/45 VUs  3m02.0s/3m20.0s
+secretariat   [  91% ] 1/1 VUs    3m02.0s/3m20.0s
+
+running (3m03.0s), 50/50 VUs, 86 complete and 0 interrupted iterations
+chairs        [  91% ] 4/4 VUs    3m03.0s/3m20.0s
+delegates     [  91% ] 45/45 VUs  3m03.0s/3m20.0s
+secretariat   [  91% ] 1/1 VUs    3m03.0s/3m20.0s
+
+running (3m04.0s), 50/50 VUs, 86 complete and 0 interrupted iterations
+chairs        [  92% ] 4/4 VUs    3m04.0s/3m20.0s
+delegates     [  92% ] 45/45 VUs  3m04.0s/3m20.0s
+secretariat   [  92% ] 1/1 VUs    3m04.0s/3m20.0s
+
+running (3m05.0s), 49/50 VUs, 89 complete and 0 interrupted iterations
+chairs        [  92% ] 4/4 VUs    3m05.0s/3m20.0s
+delegates     [  92% ] 44/45 VUs  3m05.0s/3m20.0s
+secretariat   [  92% ] 1/1 VUs    3m05.0s/3m20.0s
+
+running (3m06.0s), 49/50 VUs, 89 complete and 0 interrupted iterations
+chairs        [  93% ] 4/4 VUs    3m06.0s/3m20.0s
+delegates     [  93% ] 44/45 VUs  3m06.0s/3m20.0s
+secretariat   [  93% ] 1/1 VUs    3m06.0s/3m20.0s
+
+running (3m07.0s), 48/50 VUs, 90 complete and 0 interrupted iterations
+chairs        [  93% ] 4/4 VUs    3m07.0s/3m20.0s
+delegates     [  93% ] 43/45 VUs  3m07.0s/3m20.0s
+secretariat   [  93% ] 1/1 VUs    3m07.0s/3m20.0s
+
+running (3m08.0s), 48/50 VUs, 92 complete and 0 interrupted iterations
+chairs        [  94% ] 4/4 VUs    3m08.0s/3m20.0s
+delegates     [  94% ] 43/45 VUs  3m08.0s/3m20.0s
+secretariat   [  94% ] 1/1 VUs    3m08.0s/3m20.0s
+
+running (3m09.0s), 48/50 VUs, 92 complete and 0 interrupted iterations
+chairs        [  94% ] 4/4 VUs    3m09.0s/3m20.0s
+delegates     [  94% ] 43/45 VUs  3m09.0s/3m20.0s
+secretariat   [  94% ] 1/1 VUs    3m09.0s/3m20.0s
+
+running (3m10.0s), 48/50 VUs, 93 complete and 0 interrupted iterations
+chairs        [  95% ] 4/4 VUs    3m10.0s/3m20.0s
+delegates     [  95% ] 43/45 VUs  3m10.0s/3m20.0s
+secretariat   [  95% ] 1/1 VUs    3m10.0s/3m20.0s
+
+running (3m11.0s), 48/50 VUs, 93 complete and 0 interrupted iterations
+chairs        [  95% ] 4/4 VUs    3m11.0s/3m20.0s
+delegates     [  95% ] 43/45 VUs  3m11.0s/3m20.0s
+secretariat   [  95% ] 1/1 VUs    3m11.0s/3m20.0s
+
+running (3m12.0s), 48/50 VUs, 93 complete and 0 interrupted iterations
+chairs        [  96% ] 4/4 VUs    3m12.0s/3m20.0s
+delegates     [  96% ] 43/45 VUs  3m12.0s/3m20.0s
+secretariat   [  96% ] 1/1 VUs    3m12.0s/3m20.0s
+
+running (3m13.0s), 47/50 VUs, 94 complete and 0 interrupted iterations
+chairs        [  96% ] 4/4 VUs    3m13.0s/3m20.0s
+delegates     [  96% ] 42/45 VUs  3m13.0s/3m20.0s
+secretariat   [  96% ] 1/1 VUs    3m13.0s/3m20.0s
+
+running (3m14.0s), 47/50 VUs, 94 complete and 0 interrupted iterations
+chairs        [  97% ] 4/4 VUs    3m14.0s/3m20.0s
+delegates     [  97% ] 42/45 VUs  3m14.0s/3m20.0s
+secretariat   [  97% ] 1/1 VUs    3m14.0s/3m20.0s
+
+running (3m15.0s), 46/50 VUs, 95 complete and 0 interrupted iterations
+chairs        [  97% ] 4/4 VUs    3m15.0s/3m20.0s
+delegates     [  97% ] 41/45 VUs  3m15.0s/3m20.0s
+secretariat   [  97% ] 1/1 VUs    3m15.0s/3m20.0s
+
+running (3m16.0s), 46/50 VUs, 95 complete and 0 interrupted iterations
+chairs        [  98% ] 4/4 VUs    3m16.0s/3m20.0s
+delegates     [  98% ] 41/45 VUs  3m16.0s/3m20.0s
+secretariat   [  98% ] 1/1 VUs    3m16.0s/3m20.0s
+
+running (3m17.0s), 46/50 VUs, 95 complete and 0 interrupted iterations
+chairs        [  98% ] 4/4 VUs    3m17.0s/3m20.0s
+delegates     [  98% ] 41/45 VUs  3m17.0s/3m20.0s
+secretariat   [  98% ] 1/1 VUs    3m17.0s/3m20.0s
+
+running (3m18.0s), 46/50 VUs, 95 complete and 0 interrupted iterations
+chairs        [  99% ] 4/4 VUs    3m18.0s/3m20.0s
+delegates     [  99% ] 41/45 VUs  3m18.0s/3m20.0s
+secretariat   [  99% ] 1/1 VUs    3m18.0s/3m20.0s
+
+running (3m19.0s), 46/50 VUs, 95 complete and 0 interrupted iterations
+chairs        [  99% ] 4/4 VUs    3m19.0s/3m20.0s
+delegates     [  99% ] 41/45 VUs  3m19.0s/3m20.0s
+secretariat   [  99% ] 1/1 VUs    3m19.0s/3m20.0s
+
+running (3m20.0s), 44/50 VUs, 97 complete and 0 interrupted iterations
+chairs        [ 100% ] 4/4 VUs    3m20.0s/3m20.0s
+delegates     [ 100% ] 39/45 VUs  3m20.0s/3m20.0s
+secretariat   [ 100% ] 1/1 VUs    3m20.0s/3m20.0s
+
+running (3m21.0s), 43/50 VUs, 98 complete and 0 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m22.0s), 42/50 VUs, 99 complete and 0 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m23.0s), 42/50 VUs, 99 complete and 0 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m24.0s), 41/50 VUs, 100 complete and 0 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m25.0s), 39/50 VUs, 102 complete and 0 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m26.0s), 38/50 VUs, 103 complete and 0 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m27.0s), 38/50 VUs, 103 complete and 0 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m28.0s), 38/50 VUs, 103 complete and 0 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m29.0s), 38/50 VUs, 103 complete and 0 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m30.0s), 36/50 VUs, 105 complete and 0 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m31.0s), 35/50 VUs, 106 complete and 0 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m32.0s), 34/50 VUs, 106 complete and 1 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m33.0s), 31/50 VUs, 107 complete and 3 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m34.0s), 30/50 VUs, 108 complete and 3 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m35.0s), 28/50 VUs, 108 complete and 5 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m36.0s), 26/50 VUs, 108 complete and 7 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m37.0s), 25/50 VUs, 108 complete and 8 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m38.0s), 24/50 VUs, 108 complete and 9 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m39.0s), 20/50 VUs, 109 complete and 12 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m40.0s), 18/50 VUs, 109 complete and 14 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m41.0s), 16/50 VUs, 109 complete and 16 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m42.0s), 14/50 VUs, 109 complete and 18 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m43.0s), 13/50 VUs, 109 complete and 19 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m44.0s), 12/50 VUs, 109 complete and 20 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m45.0s), 10/50 VUs, 109 complete and 22 interrupted iterations
+chairs      ↓ [ 100% ] 4/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m46.0s), 07/50 VUs, 109 complete and 25 interrupted iterations
+chairs      ✓ [ 100% ] 0/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m47.0s), 04/50 VUs, 109 complete and 28 interrupted iterations
+chairs      ✓ [ 100% ] 0/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m48.0s), 02/50 VUs, 109 complete and 30 interrupted iterations
+chairs      ✓ [ 100% ] 0/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m49.0s), 01/50 VUs, 109 complete and 31 interrupted iterations
+chairs      ✓ [ 100% ] 0/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+running (3m50.0s), 01/50 VUs, 109 complete and 31 interrupted iterations
+chairs      ✓ [ 100% ] 0/4 VUs    3m20s
+delegates   ↓ [ 100% ] 39/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{kind:refresh}
+    ✓ 'p(95)<2000' p(95)=278.25ms
+
+    http_req_duration{kind:submit}
+    ✓ 'p(95)<5000' p(95)=509.48ms
+
+    page_ok
+    ✓ 'rate>0.99' rate=100.00%
+
+    submission_ok
+    ✓ 'rate>0.98' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    chair_action_ok................: 100.00% 22 out of 22
+    page_ok........................: 100.00% 538 out of 538
+    refresh_duration...............: avg=213.12ms med=206.43ms p(90)=230.5ms  p(95)=280.57ms p(99)=380.98ms max=565.89ms
+    submission_duration............: avg=223.12ms med=217.86ms p(90)=244.41ms p(95)=257.73ms p(99)=273.08ms max=276.92ms
+    submission_ok..................: 100.00% 14 out of 14
+    submissions....................: 14      0.060869/s
+
+    HTTP
+    http_req_duration..............: avg=220.87ms med=206.03ms p(90)=275.31ms p(95)=374.47ms p(99)=445.14ms max=734.78ms
+      { expected_response:true }...: avg=220.87ms med=206.03ms p(90)=275.31ms p(95)=374.47ms p(99)=445.14ms max=734.78ms
+      { kind:refresh }.............: avg=211.86ms med=205.92ms p(90)=229.36ms p(95)=278.25ms p(99)=379.33ms max=565.89ms
+      { kind:submit }..............: avg=281.93ms med=225.87ms p(90)=440.94ms p(95)=509.48ms p(99)=689.72ms max=734.78ms
+    http_req_failed................: 0.00%   0 out of 589
+    http_reqs......................: 589     2.560854/s
+
+    EXECUTION
+    iteration_duration.............: avg=1m12s    med=1m8s     p(90)=1m46s    p(95)=1m56s    p(99)=2m24s    max=2m37s   
+    iterations.....................: 109     0.47391/s
+    vus............................: 1       min=1          max=50
+    vus_max........................: 50      min=50         max=50
+
+    NETWORK
+    data_received..................: 9.0 MB  39 kB/s
+    data_sent......................: 232 kB  1.0 kB/s
+
+
+
+
+running (3m50.0s), 00/50 VUs, 109 complete and 32 interrupted iterations
+chairs      ✓ [ 100% ] 0/4 VUs    3m20s
+delegates   ✓ [ 100% ] 01/45 VUs  3m20s
+secretariat ✓ [ 100% ] 0/1 VUs    3m20s
+Runner: 4 CPUs
