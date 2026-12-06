@@ -1,0 +1,51 @@
+
+
+  █ THRESHOLDS 
+
+    chair_action_ok
+    ✓ 'rate>0.98' rate=100.00%
+
+    http_req_duration{kind:refresh}
+    ✓ 'p(95)<2000' p(95)=357.79ms
+
+    http_req_duration{kind:submit}
+    ✓ 'p(95)<5000' p(95)=423.44ms
+
+    page_ok
+    ✓ 'rate>0.99' rate=100.00%
+
+    submission_ok
+    ✓ 'rate>0.98' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    chair_action_ok................: 100.00% 839 out of 839
+    page_ok........................: 100.00% 15450 out of 15450
+    refresh_duration...............: avg=204.63ms med=186.26ms p(90)=244.95ms p(95)=357.79ms p(99)=397.76ms max=810.54ms
+    submission_duration............: avg=216.39ms med=205.17ms p(90)=246.22ms p(95)=282.19ms p(99)=372.96ms max=480.65ms
+    submission_ok..................: 100.00% 324 out of 324
+    submissions....................: 324     0.420779/s
+
+    HTTP
+    http_req_duration..............: avg=216.25ms med=188.19ms p(90)=355.21ms p(95)=381.85ms p(99)=451.36ms max=1.54s   
+      { expected_response:true }...: avg=216.25ms med=188.19ms p(90)=355.21ms p(95)=381.85ms p(99)=451.36ms max=1.54s   
+      { kind:refresh }.............: avg=204.63ms med=186.26ms p(90)=244.95ms p(95)=357.79ms p(99)=397.76ms max=810.54ms
+      { kind:submit }..............: avg=236.55ms med=208.49ms p(90)=320.5ms  p(95)=423.44ms p(99)=508.03ms max=626.09ms
+    http_req_failed................: 0.00%   0 out of 16613
+    http_reqs......................: 16613   21.575304/s
+
+    EXECUTION
+    iteration_duration.............: avg=1m13s    med=1m11s    p(90)=1m50s    p(95)=1m58s    p(99)=2m27s    max=3m5s    
+    iterations.....................: 4484    5.823371/s
+    vus............................: 5       min=3              max=500
+    vus_max........................: 500     min=500            max=500
+
+    NETWORK
+    data_received..................: 242 MB  314 kB/s
+    data_sent......................: 4.4 MB  5.7 kB/s
+
+
+
+Runner: 4 CPUs
