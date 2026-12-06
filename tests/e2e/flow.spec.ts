@@ -179,6 +179,8 @@ test("chair takes attendance", async ({ page }) => {
   await page.getByRole("radio", { name: "Present and voting: France" }).click();
   await page.getByRole("radio", { name: "Absent: Brazil" }).click();
   await page.getByRole("button", { name: "Mark unmarked present" }).click();
+  // Let the three saves finish: reloading mid-request cancels it.
+  await page.waitForLoadState("networkidle");
   await page.reload();
   await expect(page.getByRole("radio", { name: "Present and voting: France" })).toHaveAttribute("aria-checked", "true");
   await expect(page.getByRole("radio", { name: "Absent: Brazil" })).toHaveAttribute("aria-checked", "true");
