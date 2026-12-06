@@ -59,6 +59,8 @@ model Delegation {
   name        String
   committeeId String
   committee   Committee @relation(fields: [committeeId], references: [id], onDelete: Cascade)
+  /// Typed by a delegate while the committee had no roster. Not part of the chairs' roster.
+  selfAdded   Boolean   @default(false)
   createdAt   DateTime  @default(now())
 
   resolutions Resolution[]

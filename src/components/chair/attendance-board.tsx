@@ -117,7 +117,7 @@ export function AttendanceBoard({ sessionId, sessionName, rows, base }: { sessio
 
       {error && <p className="mb-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{error}</p>}
 
-      <ul className="grid gap-2 md:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-2 md:grid-cols-2">
         {optimistic.map((r) => (
           <li key={r.id} className="card flex items-center justify-between gap-3 px-4 py-2.5" data-testid="attendance-row">
             <span className="min-w-0 truncate font-medium">{r.name}</span>

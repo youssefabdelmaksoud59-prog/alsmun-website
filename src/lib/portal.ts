@@ -10,7 +10,7 @@ export async function loadPortalCommittee(code: string): Promise<PortalCommittee
   const c = await db.committee.findUnique({
     where: { code: decodeURIComponent(code) },
     include: {
-      delegations: { orderBy: { name: "asc" }, select: { id: true, name: true } },
+      delegations: { where: { selfAdded: false }, orderBy: { name: "asc" }, select: { id: true, name: true } },
       resolutions: {
         where: { status: "APPROVED" },
         orderBy: { number: "asc" },

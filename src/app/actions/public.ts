@@ -17,12 +17,30 @@ async function resolveDelegation(committeeId: string, delegationId: string, dele
   }
   const name = delegationName.trim().replace(/\s+/g, " ");
   if (!name) return null;
-  // Free-text delegation is only allowed while the committee has no roster yet.
-  const count = await db.delegation.count({ where: { committeeId } });
   const existing = await db.delegation.findFirst({ where: { committeeId, name: { equals: name, mode: "insensitive" } } });
   if (existing) return existing;
-  if (count > 0) return null;
-  return db.delegation.create({ data: { committeeId, name } });
+  // Free-text delegation is only allowed while the chairs haven't added a roster yet.
+  // Names other delegates typed don't count as a roster, so the first delegate never locks out the rest.
+  const roster = await db.delegation.count({ where: { committeeId, selfAdded: false } });
+  if (roster > 0) return null;
+  try {
+    return await db.delegation.create({ data: { committeeId, name, selfAdded: true } });
+  } catch (e) {
+    // Two delegates of the same delegation submitting at once.
+    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {
+      return db.delegation.findFirst({ where: { committeeId, name: { equals: name, mode: "insensitive" } } });
+    }
+    throw e;
+  }
+}
+
+/**
+ * Venues put every delegate behind one Wi-Fi address, so the per-address limit is generous and the
+ * tighter limit is per delegation.
+ */
+function submissionAllowed(ip: string, committeeId: string, delegation: string) {
+  const who = `${committeeId}:${delegation.trim().toLowerCase()}`;
+  return rateLimit(`sub-ip:${ip}`, 400, 10 * 60 * 1000) && rateLimit(`sub:${ip}:${who}`, 20, 10 * 60 * 1000);
 }
 
 /** Insert with the next per-committee number, retrying if two submissions race for it. */
@@ -62,13 +80,12 @@ const resolutionSchema = z.object({
 
 export async function submitResolution(_prev: FormState<Submitted>, fd: FormData): Promise<FormState<Submitted>> {
   if (str(fd, "website")) return { ok: false, error: "Submission blocked." };
-  const ip = await clientIp();
-  if (!rateLimit(`sub:${ip}`, 20, 10 * 60 * 1000)) {
-    return { ok: false, error: "Too many submissions from this device. Please wait a few minutes." };
-  }
   const parsed = resolutionSchema.safeParse(Object.fromEntries(fd));
   if (!parsed.success) return { ok: false, error: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error) };
   const v = parsed.data;
+  if (!submissionAllowed(await clientIp(), v.committeeId, v.delegationId || v.delegationName)) {
+    return { ok: false, error: "Too many submissions for this delegation. Please wait a few minutes." };
+  }
 
   const committee = await db.committee.findUnique({ where: { id: v.committeeId } });
   if (!committee) return { ok: false, error: "That committee no longer exists.", fieldErrors: { committeeId: "Choose your committee." } };
@@ -117,13 +134,12 @@ const amendmentSchema = z
 
 export async function submitAmendment(_prev: FormState<Submitted>, fd: FormData): Promise<FormState<Submitted>> {
   if (str(fd, "website")) return { ok: false, error: "Submission blocked." };
-  const ip = await clientIp();
-  if (!rateLimit(`sub:${ip}`, 20, 10 * 60 * 1000)) {
-    return { ok: false, error: "Too many submissions from this device. Please wait a few minutes." };
-  }
   const parsed = amendmentSchema.safeParse(Object.fromEntries(fd));
   if (!parsed.success) return { ok: false, error: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error) };
   const v = parsed.data;
+  if (!submissionAllowed(await clientIp(), v.committeeId, v.delegationId || v.delegationName)) {
+    return { ok: false, error: "Too many submissions for this delegation. Please wait a few minutes." };
+  }
 
   const committee = await db.committee.findUnique({ where: { id: v.committeeId } });
   if (!committee) return { ok: false, error: "That committee no longer exists.", fieldErrors: { committeeId: "Choose your committee." } };

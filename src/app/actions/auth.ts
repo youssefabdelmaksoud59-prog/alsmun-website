@@ -24,7 +24,9 @@ import { clientIp, isLimited, recordHit } from "@/lib/rate-limit";
 import { str, type FormState } from "@/lib/form";
 
 const WINDOW = 15 * 60 * 1000;
-const TOO_MANY = "Too many wrong codes from this device. Please wait 15 minutes and try again.";
+/** Per network address. Every chair at the venue shares one Wi-Fi address, so leave room for typos. */
+const MAX_WRONG_CODES = 40;
+const TOO_MANY = "Too many wrong codes from this network. Please wait 15 minutes and try again.";
 
 function isLocalPath(p: string) {
   return p.startsWith("/") && !p.startsWith("//");
@@ -32,7 +34,7 @@ function isLocalPath(p: string) {
 
 export async function chairLogin(_prev: FormState, fd: FormData): Promise<FormState> {
   const ip = await clientIp();
-  if (isLimited(`code:${ip}`, 12)) return { ok: false, error: TOO_MANY };
+  if (isLimited(`code:${ip}`, MAX_WRONG_CODES)) return { ok: false, error: TOO_MANY };
   const code = normaliseAccessCode(str(fd, "code"));
   if (!code) return { ok: false, error: "Enter your chair code." };
   const committee = await db.committee.findFirst({ where: { chairCode: { equals: code, mode: "insensitive" } } });
@@ -48,7 +50,7 @@ export async function chairLogin(_prev: FormState, fd: FormData): Promise<FormSt
 
 export async function secretariatLogin(_prev: FormState, fd: FormData): Promise<FormState> {
   const ip = await clientIp();
-  if (isLimited(`code:${ip}`, 12)) return { ok: false, error: TOO_MANY };
+  if (isLimited(`code:${ip}`, MAX_WRONG_CODES)) return { ok: false, error: TOO_MANY };
   const code = str(fd, "code");
   if (!code.trim()) return { ok: false, error: "Enter the secretariat code." };
   if (!(await secretariatCodeHash())) redirect("/setup");
@@ -64,7 +66,7 @@ export async function secretariatLogin(_prev: FormState, fd: FormData): Promise<
 
 export async function ownerLogin(_prev: FormState, fd: FormData): Promise<FormState> {
   const ip = await clientIp();
-  if (isLimited(`code:${ip}`, 12)) return { ok: false, error: TOO_MANY };
+  if (isLimited(`code:${ip}`, MAX_WRONG_CODES)) return { ok: false, error: TOO_MANY };
   const code = str(fd, "code");
   if (!code.trim()) return { ok: false, error: "Enter the owner code." };
   if (!(await ownerCodeHash())) redirect("/setup");
