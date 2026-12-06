@@ -18,17 +18,6 @@ export function rateLimit(key: string, limit: number, windowMs: number): boolean
   return b.count <= limit;
 }
 
-/** Read-only check: has `key` already used up `limit` hits in its current window? */
-export function isLimited(key: string, limit: number): boolean {
-  const b = buckets.get(key);
-  return !!b && b.resetAt >= Date.now() && b.count >= limit;
-}
-
-/** Record one hit against `key` without checking the limit (e.g. a failed login). */
-export function recordHit(key: string, windowMs: number) {
-  rateLimit(key, Number.MAX_SAFE_INTEGER, windowMs);
-}
-
 export async function clientIp(): Promise<string> {
   const h = await headers();
   return (

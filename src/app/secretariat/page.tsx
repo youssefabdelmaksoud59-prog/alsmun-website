@@ -17,7 +17,7 @@ export default async function SecretariatHome() {
       include: {
         _count: {
           select: {
-            delegations: true,
+            delegations: { where: { selfAdded: false } },
             reports: true,
             resolutions: true,
             amendments: true,

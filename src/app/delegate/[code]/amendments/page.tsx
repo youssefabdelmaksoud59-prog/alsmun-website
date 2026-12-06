@@ -14,7 +14,8 @@ export default async function AmendmentsPage({ params }: { params: Promise<{ cod
   const committee = await getCommitteeByCode((await params).code);
   if (!committee) notFound();
   const amendments = await db.amendment.findMany({
-    where: { status: "APPROVED", committeeId: committee.id },
+    // Hide amendments to a resolution the chairs later rejected or moved back to review.
+    where: { status: "APPROVED", committeeId: committee.id, OR: [{ resolutionId: null }, { resolution: { status: "APPROVED" } }] },
     orderBy: [{ chosen: "desc" }, { createdAt: "desc" }],
     include: { committee: { select: { code: true } }, delegation: { select: { name: true } }, resolution: { select: { number: true } } },
     take: 300,

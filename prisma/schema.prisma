@@ -59,6 +59,8 @@ model Delegation {
   name        String
   committeeId String
   committee   Committee @relation(fields: [committeeId], references: [id], onDelete: Cascade)
+  /// Typed by a delegate while the committee had no roster. Not part of the chairs' roster.
+  selfAdded   Boolean   @default(false)
   createdAt   DateTime  @default(now())
 
   resolutions Resolution[]
@@ -256,4 +258,13 @@ model CrisisUpdate {
   createdAt   DateTime  @default(now())
 
   @@index([committeeId, publishAt])
+}
+
+/// One wrong access code. Kept in the database so the limit holds across Vercel's many server instances.
+model FailedCodeAttempt {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
 }
