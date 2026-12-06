@@ -20,7 +20,8 @@ export function ResolutionForm({ committee }: { committee: PortalCommittee }) {
   const [pre, setPre] = useState<string[]>([""]);
   const [op, setOp] = useState<string[]>([""]);
   const [tab, setTab] = useState<"write" | "preview">("write");
-  const [dismissedKey, setDismissedKey] = useState(-1);
+  // The success screen a delegate closed with "Submit another", by its tracking code.
+  const [dismissedCode, setDismissedCode] = useState("");
   const [draftLoaded, setDraftLoaded] = useState(false);
   const [restored, setRestored] = useState(false);
 
@@ -51,14 +52,15 @@ export function ResolutionForm({ committee }: { committee: PortalCommittee }) {
   const issues = useMemo(() => checkResolution(preClean, opClean), [preClean.join("\u0000"), opClean.join("\u0000")]); // eslint-disable-line react-hooks/exhaustive-deps
   const errors = state && !state.ok ? state.fieldErrors : undefined;
 
-  if (state?.ok && state.data && dismissedKey !== formKey) {
+  if (state?.ok && state.data && state.data.code !== dismissedCode) {
+    const shownCode = state.data.code;
     return (
       <SubmissionSuccess
         kind="Resolution"
         code={state.data.code}
         reference={state.data.reference}
         onAnother={() => {
-          setDismissedKey(formKey);
+          setDismissedCode(shownCode);
           setFormKey((k) => k + 1);
           setPre([""]);
           setOp([""]);
