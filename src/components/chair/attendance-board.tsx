@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import clsx from "clsx";
 import { createAttendanceSession, deleteAttendanceSession, markAllUnmarked, renameAttendanceSession, setAttendance } from "@/app/actions/chair";
+import { trackBusy } from "@/components/busy";
+import { SavingStatus } from "@/components/saving-status";
 
 type Status = "PRESENT" | "PRESENT_AND_VOTING" | "ABSENT";
 type Row = { id: string; name: string; status: Status | null };
@@ -39,7 +41,7 @@ export function AttendanceBoard({ sessionId, sessionName, rows, base }: { sessio
   const [optimistic, apply] = useOptimistic(rows, (state: Row[], op: { id: string | "*"; status: Status | null }) =>
     state.map((r) => (op.id === "*" ? (r.status ? r : { ...r, status: op.status }) : r.id === op.id ? { ...r, status: op.status } : r)),
   );
-  const [, start] = useTransition();
+  const [saving, start] = useTransition();
   const [error, setError] = useState("");
   const [renaming, setRenaming] = useState(false);
   const [name, setName] = useState(sessionName);
@@ -47,13 +49,13 @@ export function AttendanceBoard({ sessionId, sessionName, rows, base }: { sessio
   const set = (id: string, status: Status | null) =>
     start(async () => {
       apply({ id, status });
-      const r = await setAttendance(sessionId, id, status);
+      const r = await trackBusy(() => setAttendance(sessionId, id, status));
       setError(r.ok ? "" : r.error);
     });
   const markAll = (status: Status) =>
     start(async () => {
       apply({ id: "*", status });
-      const r = await markAllUnmarked(sessionId, status);
+      const r = await trackBusy(() => markAllUnmarked(sessionId, status));
       setError(r.ok ? "" : r.error);
     });
 
@@ -86,7 +88,8 @@ export function AttendanceBoard({ sessionId, sessionName, rows, base }: { sessio
         ) : (
           <h2 className="text-lg font-bold">{sessionName}</h2>
         )}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <SavingStatus saving={saving} />
           <button type="button" className="btn-outline btn-sm" onClick={() => markAll("PRESENT")} disabled={counts.unmarked === 0}>Mark unmarked present</button>
           <button type="button" className="btn-outline btn-sm" onClick={() => markAll("ABSENT")} disabled={counts.unmarked === 0}>Mark unmarked absent</button>
           <button type="button" className="btn-ghost btn-sm" onClick={() => setRenaming((r) => !r)}>{renaming ? "Cancel" : "Rename"}</button>

@@ -24,7 +24,7 @@ jobs:
       - name: Run the suite against the preview
         run: |
           set -a; . e2e-remote/run.env; set +a
-          npx playwright test -c playwright.remote.config.ts || echo "FAILED=1" >> $GITHUB_ENV
+          npx playwright test -c playwright.remote.config.ts $PW_ARGS || echo "FAILED=1" >> $GITHUB_ENV
       - name: Save a summary to the branch
         if: always()
         run: |

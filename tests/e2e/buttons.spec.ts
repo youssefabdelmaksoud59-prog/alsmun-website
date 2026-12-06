@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { waitForSaves } from "./helpers";
 
 /** Buttons the main flow doesn't press, each checked for its actual effect. */
 const uid = Date.now().toString(36).slice(-5);
@@ -92,7 +93,7 @@ test("chair: rename and remove delegations, roll call rename, mark absent, delet
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByRole("heading", { name: `Buttons renamed ${uid}` })).toBeVisible();
   await page.getByRole("button", { name: "Mark unmarked absent" }).click();
-  await page.waitForLoadState("networkidle");
+  await waitForSaves(page);
   await page.reload();
   await expect(page.getByRole("radio", { name: "Absent: Kenya" })).toHaveAttribute("aria-checked", "true");
   page.once("dialog", (d) => d.accept());

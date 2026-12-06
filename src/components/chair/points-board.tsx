@@ -4,6 +4,7 @@ import { useMemo, useOptimistic, useState, useTransition } from "react";
 import { addScore, deleteScore } from "@/app/actions/chair";
 import { POINTS } from "@/lib/scoring";
 import { trackBusy } from "@/components/busy";
+import { SavingStatus } from "@/components/saving-status";
 
 type Row = { id: string; name: string; poi: number; speech: number; total: number };
 type Recent = { id: string; delegation: string; type: string; points: number; at: string; linked: boolean };
@@ -19,7 +20,7 @@ export function PointsBoard({ committeeId, rows, recent }: { committeeId: string
         : r,
     ),
   );
-  const [, start] = useTransition();
+  const [saving, start] = useTransition();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<"name" | "total">("name");
   const [error, setError] = useState("");
@@ -58,7 +59,7 @@ export function PointsBoard({ committeeId, rows, recent }: { committeeId: string
             ))}
           </div>
           </div>
-        <p className="-mt-2 mb-4 text-xs text-slate-500">POI = 1 pt (follow-ups don’t count) · Speech = 2 pts · Amendment or resolution chosen for debate = 3 pts (awarded automatically)</p>
+        <p className="-mt-2 mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500"><span>POI = 1 pt (follow-ups don’t count) · Speech = 2 pts · Amendment or resolution chosen for debate = 3 pts (awarded automatically)</span><SavingStatus saving={saving} /></p>
         {error && <p className="mb-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{error}</p>}
         {rows.length === 0 ? (
           <p className="card card-pad text-sm text-slate-500">Add delegations on the “Delegations & topics” tab to start tallying.</p>
