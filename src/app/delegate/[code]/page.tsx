@@ -14,10 +14,10 @@ export async function generateMetadata({ params }: { params: Promise<{ code: str
 }
 
 const ACTIONS = [
+  { path: "/resolutions", title: "View resolutions", body: "Approved resolutions in THIMUN format.", icon: "M5 4h14v16H5zM9 8h6M9 12h6M9 16h3" },
   { path: "/amendments/submit", title: "Submit an amendment", body: "Propose a change to a clause of the resolution on the floor.", icon: "M12 5v14M5 12h14", accent: true },
   { path: "/resolutions/submit", title: "Submit a resolution", body: "Send your draft resolution to your chairs for approval.", icon: "M7 3h7l5 5v13H7zM14 3v5h5", accent: true },
   { path: "/amendments", title: "View amendments", body: "Every amendment your chairs have approved.", icon: "M4 6h16M4 12h16M4 18h10" },
-  { path: "/resolutions", title: "View resolutions", body: "Approved resolutions in THIMUN format.", icon: "M5 4h14v16H5zM9 8h6M9 12h6M9 16h3" },
   { path: "/schedule", title: "Schedule", body: "Your sessions, breaks and ceremonies.", icon: "M4 6h16v14H4zM4 10h16M9 3v4M15 3v4" },
   { path: "/reports", title: "Chair reports", body: "Download your chairs’ reports.", icon: "M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" },
 ];

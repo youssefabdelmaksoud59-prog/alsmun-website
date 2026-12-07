@@ -26,14 +26,16 @@ export default async function AmendmentsPage({ params }: { params: Promise<{ cod
       <PageHeader
         eyebrow={committee.code}
         title="Amendments"
-        description="Amendments appear here once a chair approves them. Those chosen for debate are listed first."
+        description="Amendments appear here once a chair approves them. Those chosen for debate are listed first. Open one to see it marked up in its resolution."
         actions={<Link href={`${delegateBase(committee.code)}/amendments/submit`} className="btn-gold">Submit an amendment</Link>}
       />
       {amendments.length === 0 ? (
         <EmptyState title="No approved amendments yet">When your chairs approve an amendment, it will show up here.</EmptyState>
       ) : (
         <div className="grid gap-4">
-          {amendments.map((a) => <AmendmentCard key={a.id} a={a} />)}
+          {amendments.map((a) => (
+            <AmendmentCard key={a.id} a={a} href={a.resolutionId ? `${delegateBase(committee.code)}/resolutions/${a.resolutionId}#am-${a.id}` : undefined} />
+          ))}
         </div>
       )}
     </div>

@@ -75,6 +75,26 @@
   @media (max-width: 639px) {
     .reso-subs { margin-left: 1.25em; }
   }
+
+  /* Approved amendments shown in the resolution as suggestions: struck words in red, new words in green. */
+  .sugg { @apply relative -mx-2 rounded-md border-l-[3px] px-2 py-1 transition-shadow; scroll-margin-top: 6rem; }
+  .sugg-add { @apply border-emerald-500 bg-emerald-50/60; }
+  .sugg-modify { @apply border-sky-500 bg-sky-50/60; }
+  .sugg-strike { @apply border-red-400 bg-red-50/60; }
+  .sugg ins { @apply rounded-sm bg-emerald-100/80 text-emerald-900 underline decoration-emerald-600 underline-offset-2; }
+  .sugg del { @apply rounded-sm bg-red-100/70 text-red-800 line-through decoration-red-600; }
+  .sugg-struck { @apply text-red-800 line-through decoration-red-600; }
+  .sugg-chip {
+    @apply mb-0.5 inline-flex items-center rounded-full px-2 py-0.5 font-sans text-[11px] font-semibold leading-4 no-underline;
+  }
+  .sugg-add > .sugg-chip { @apply bg-emerald-100 text-emerald-800; }
+  .sugg-modify > .sugg-chip { @apply bg-sky-100 text-navy-700; }
+  .sugg-strike > .sugg-chip { @apply bg-red-100 text-red-800; }
+  .sugg:target, .sugg.sugg-focus { @apply bg-gold-50 shadow-[0_0_0_3px] shadow-gold-400; animation: sugg-flash 1.6s ease-out 1; }
+  @keyframes sugg-flash { 0%, 40% { background-color: theme("colors.gold.200"); } }
+  .sugg-unplaced { @apply mt-6 border-t border-dashed border-slate-300 pt-4; }
+  .sugg-unplaced-title { @apply mb-2 font-sans text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .sugg-unplaced .sugg { @apply mb-2; }
 }
 
 @media print {

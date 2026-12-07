@@ -90,6 +90,19 @@ export async function setChosen(kind: Kind, id: string, chosen: boolean): Promis
   });
 }
 
+/** Chairs can correct where an amendment sits in its resolution, so it shows at the right clause. */
+export async function setAmendmentClause(id: string, clause: string): Promise<Result> {
+  return guard(async () => {
+    const item = await loadItem("amendment", id);
+    await assertCommitteeAccess(item.committeeId);
+    const value = clause.trim().slice(0, 120);
+    if (!value) throw new Error("Choose a clause.");
+    await db.amendment.update({ where: { id }, data: { clause: value } });
+    refresh();
+    return { ok: true } as const;
+  });
+}
+
 /* ───────────── Points ───────────── */
 
 export async function addScore(committeeId: string, delegationId: string, type: "POI" | "SPEECH"): Promise<Result> {

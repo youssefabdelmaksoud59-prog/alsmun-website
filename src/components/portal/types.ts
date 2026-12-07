@@ -4,5 +4,6 @@ export type PortalCommittee = {
   name: string;
   topics: string[];
   delegations: { id: string; name: string }[];
-  resolutions: { id: string; label: string }[];
+  /** `operative` lets the amendment form offer the resolution's clauses to pick from. */
+  resolutions: { id: string; label: string; operative: string }[];
 };

@@ -32,7 +32,7 @@ export async function loadPortalCommittee(code: string): Promise<PortalCommittee
       resolutions: {
         where: { status: "APPROVED" },
         orderBy: { number: "asc" },
-        select: { id: true, number: true, topic: true, chosen: true, delegation: { select: { name: true } } },
+        select: { id: true, number: true, topic: true, chosen: true, operative: true, delegation: { select: { name: true } } },
       },
     },
   });
@@ -45,6 +45,7 @@ export async function loadPortalCommittee(code: string): Promise<PortalCommittee
     delegations: c.delegations,
     resolutions: c.resolutions.map((r) => ({
       id: r.id,
+      operative: r.operative,
       label: `${resolutionRef(c.code, r.number)} · ${r.delegation.name}${r.topic ? ` · ${r.topic}` : ""}${r.chosen ? " (on the floor)" : ""}`,
     })),
   };

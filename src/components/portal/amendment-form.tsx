@@ -1,6 +1,8 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useMemo, useState } from "react";
+import { clauseOptions } from "@/lib/amendment-target";
+import { operativeClauses, parseOperativeClause } from "@/lib/thimun";
 import { submitAmendment } from "@/app/actions/public";
 import { Alert } from "@/components/ui";
 import { DelegationPicker, useDelegationChoice } from "./delegation-picker";
@@ -28,6 +30,11 @@ export function AmendmentForm({ committee, initialResolution }: { committee: Por
   const [rationale, setRationale] = useState("");
 
   const errors = state && !state.ok ? state.fieldErrors : undefined;
+  const picked = committee.resolutions.find((r) => r.id === resolutionId);
+  const options = useMemo(
+    () => (picked ? clauseOptions(operativeClauses(picked.operative).map(parseOperativeClause), act) : []),
+    [picked, act],
+  );
   const hasResolutions = committee.resolutions.length > 0;
 
   if (state?.ok && state.data && state.data.code !== dismissedCode) {
@@ -96,6 +103,16 @@ export function AmendmentForm({ committee, initialResolution }: { committee: Por
         </fieldset>
 
         <div>
+          {options.length > 0 && (
+            <div className="mb-3">
+              <label htmlFor="clause-pick" className="label">Pick the clause from the resolution</label>
+              <select id="clause-pick" className="input" value={options.some((o) => o.value === clause) ? clause : ""} onChange={(e) => e.target.value && setClause(e.target.value)}>
+                <option value="">Choose a clause…</option>
+                {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+              </select>
+              <p className="hint">This fills in the box below. Your amendment then shows at that spot in the resolution once a chair approves it.</p>
+            </div>
+          )}
           <label htmlFor="clause" className="label">Clause</label>
           <input id="clause" name="clause" className="input" maxLength={120} value={clause} onChange={(e) => setClause(e.target.value)}
             placeholder={act === "ADD" ? "e.g. New sub-clause c in clause 3" : "e.g. Clause 3, sub-clause b"} required aria-invalid={!!errors?.clause} />

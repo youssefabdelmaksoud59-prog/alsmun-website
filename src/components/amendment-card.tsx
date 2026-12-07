@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { StatusBadge } from "@/components/ui";
 import { amendmentRef, resolutionRef } from "@/lib/codes";
 import type { AmendmentAction, ReviewStatus } from "@prisma/client";
+import type { Suggestion } from "@/lib/amendment-target";
 
 export const ACTION_LABEL: Record<AmendmentAction, string> = { ADD: "Add", MODIFY: "Modify", STRIKE: "Strike" };
 
@@ -22,7 +24,14 @@ export function amendmentTarget(a: AmendmentCardData) {
   return a.resolution ? resolutionRef(a.committee.code, a.resolution.number) : a.resolutionRef || "Resolution not specified";
 }
 
-export function AmendmentCard({ a, children }: { a: AmendmentCardData; children?: React.ReactNode }) {
+const SHOW_LABEL: Record<AmendmentAction, string> = {
+  ADD: "See where it is added in the resolution",
+  MODIFY: "See the change in the resolution",
+  STRIKE: "See what it strikes in the resolution",
+};
+
+/** `href` links to the amendment highlighted in its resolution. */
+export function AmendmentCard({ a, href, children }: { a: AmendmentCardData; href?: string; children?: React.ReactNode }) {
   return (
     <article className="card overflow-hidden" data-testid="amendment-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-3">
@@ -43,8 +52,21 @@ export function AmendmentCard({ a, children }: { a: AmendmentCardData; children?
         ) : (
           <blockquote className="whitespace-pre-line rounded-lg border-l-4 border-gold-400 bg-gold-50/60 px-4 py-3 font-serif text-[15px] leading-relaxed">{a.text}</blockquote>
         )}
+        {href && (
+          <Link href={href} className="inline-flex items-center gap-1 text-sm font-semibold text-navy-700 hover:underline" data-testid="show-in-resolution">
+            {SHOW_LABEL[a.action]} →
+          </Link>
+        )}
         {children}
       </div>
     </article>
   );
+}
+
+/** An approved amendment as the resolution shows it. */
+export function toSuggestion(
+  a: { id: string; number: number; action: AmendmentAction; clause: string; text: string; chosen: boolean; delegation: { name: string } },
+  committeeCode: string,
+): Suggestion {
+  return { id: a.id, reference: amendmentRef(committeeCode, a.number), action: a.action, clause: a.clause, text: a.text, by: a.delegation.name, chosen: a.chosen };
 }

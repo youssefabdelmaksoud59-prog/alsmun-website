@@ -19,8 +19,8 @@ function navFor(pathname: string) {
   if (!m) return ROLE_NAV;
   const base = `/delegate/${m[1]}`;
   return [
-    { href: `${base}/amendments`, label: "Amendments" },
     { href: `${base}/resolutions`, label: "Resolutions" },
+    { href: `${base}/amendments`, label: "Amendments" },
     { href: `${base}/schedule`, label: "Schedule" },
     { href: `${base}/reports`, label: "Chair reports" },
     { href: "/resources", label: "Resources" },

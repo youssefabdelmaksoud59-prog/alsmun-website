@@ -125,6 +125,14 @@ test("delegate amends; amendment appears publicly only after approval; choosing 
   await page.goto("/delegate/GA/amendments");
   await expect(page.getByTestId("amendment-card").filter({ hasText: wording })).toContainText("Approved");
 
+  // Opening it takes the delegate to the resolution, with the change marked up at its clause.
+  await page.getByTestId("amendment-card").filter({ hasText: wording }).getByTestId("show-in-resolution").click();
+  await expect(page).toHaveURL(/\/resolutions\/[^/]+#am-/);
+  const focused = page.locator(".sugg.sugg-focus");
+  await expect(focused).toBeVisible();
+  await expect(focused).toHaveClass(/sugg-modify|sugg-add|sugg-strike/);
+  await expect(focused.locator("ins").first()).toBeVisible();
+
   await login(page, "chair");
   const before = await scoreCell(page, "Japan", 4);
   await page.goto("/chair/GA/amendments?status=approved");
