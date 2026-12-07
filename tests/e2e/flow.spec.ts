@@ -98,6 +98,28 @@ test("chair approves and chooses the resolution, which awards 3 points", async (
 
   await page.goto("/delegate/GA/resolutions");
   await expect(page.getByText(topicMarker)).toBeVisible();
+
+  // After the vote, the chair records the result and delegates see it on the resolution's card.
+  await login(page, "chair");
+  await page.goto("/chair/GA/resolutions?status=chosen");
+  const voted = page.getByTestId("chair-resolution").filter({ hasText: resolutionRef });
+  await voted.getByTestId("vote-outcome").getByRole("button", { name: "Passed" }).click();
+  await expect(voted.getByTestId("vote-outcome").getByRole("button", { name: "Passed" })).toHaveAttribute("aria-pressed", "true");
+  await logout(page);
+  await page.goto("/delegate/GA/resolutions");
+  const resoCard = page.getByTestId("resolution-card").filter({ hasText: topicMarker });
+  await expect(resoCard).toContainText("Passed");
+  await expect(resoCard).toContainText("France");
+  await resoCard.getByRole("button", { name: "View document" }).click();
+  const viewer = page.getByTestId("resolution-viewer");
+  await expect(viewer.getByTestId("viewer-page")).toContainText("Calls upon");
+  await expect(viewer.getByTestId("viewer-sidebar")).toHaveCount(0);
+  await viewer.getByTestId("viewer-fullscreen").click();
+  const sidebar = viewer.getByTestId("viewer-sidebar");
+  await expect(sidebar).toContainText("Operative clauses");
+  await sidebar.getByRole("button", { name: /Calls upon/ }).first().click();
+  await viewer.getByRole("button", { name: "Close" }).click();
+  await expect(viewer).toHaveCount(0);
 });
 
 test("delegate amends; amendment appears publicly only after approval; choosing scores", async ({ page }) => {
@@ -105,7 +127,7 @@ test("delegate amends; amendment appears publicly only after approval; choosing 
   await expect(page.getByLabel("THIMUN amendment guide").getByText("How a THIMUN amendment works")).toBeVisible();
   await page.getByLabel("Your delegation").selectOption({ label: "Japan" });
   await page.getByLabel("Resolution being amended").selectOption({ index: 1 });
-  await page.locator("fieldset").getByText("Modify", { exact: true }).click();
+  await page.locator("fieldset").getByText("Substitute", { exact: true }).click();
   await page.getByLabel("Clause", { exact: true }).fill("Clause 1, sub-clause b");
   const wording = `b) fund reception centres through a voluntary trust fund ${uid};`;
   await page.getByLabel("New wording of the clause").fill(wording);
@@ -124,6 +146,14 @@ test("delegate amends; amendment appears publicly only after approval; choosing 
 
   await page.goto("/delegate/GA/amendments");
   await expect(page.getByTestId("amendment-card").filter({ hasText: wording })).toContainText("Approved");
+
+  // Opening it takes the delegate to the resolution, with the change marked up at its clause.
+  await page.getByTestId("amendment-card").filter({ hasText: wording }).getByTestId("show-in-resolution").click();
+  await expect(page).toHaveURL(/\/resolutions\/[^/]+#am-/);
+  const focused = page.locator(".sugg.sugg-focus");
+  await expect(focused).toBeVisible();
+  await expect(focused).toHaveClass(/sugg-modify|sugg-add|sugg-strike/);
+  await expect(focused.locator("ins").first()).toBeVisible();
 
   await login(page, "chair");
   const before = await scoreCell(page, "Japan", 4);

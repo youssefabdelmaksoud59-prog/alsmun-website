@@ -32,6 +32,20 @@ export function StatusBadge({ status, chosen }: { status: ReviewStatus; chosen?:
   return <span className="badge-pending">Awaiting review</span>;
 }
 
+/** How the committee voted on a resolution. */
+export function OutcomeBadge({ outcome }: { outcome: "PASSED" | "FAILED" | null }) {
+  if (!outcome) return null;
+  const passed = outcome === "PASSED";
+  return (
+    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold text-white ${passed ? "bg-emerald-600" : "bg-red-600"}`}>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d={passed ? "M5 12l5 5L20 7" : "M6 6l12 12M18 6L6 18"} />
+      </svg>
+      {passed ? "Passed" : "Failed"}
+    </span>
+  );
+}
+
 export function EmptyState({ title, children, action }: { title: string; children?: React.ReactNode; action?: React.ReactNode }) {
   return (
     <div className="card card-pad flex flex-col items-center py-12 text-center">
