@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { resolutionRef } from "@/lib/codes";
 import { ResolutionDocument } from "@/components/resolution-document";
 import { AmendmentCard, toSuggestion } from "@/components/amendment-card";
-import { StatusBadge } from "@/components/ui";
+import { OutcomeBadge, StatusBadge } from "@/components/ui";
 import { PrintButton } from "@/components/print-button";
 import { SuggestionFocus } from "@/components/suggestion-focus";
 import { delegateBase } from "@/lib/settings";
@@ -54,7 +54,10 @@ export default async function ResolutionPage({ params, searchParams }: { params:
       <div className="card card-pad">
         <div className="mb-4 flex items-center justify-between gap-2 border-b border-slate-100 pb-4">
           <h1 className="font-mono text-lg font-bold">{ref}</h1>
-          <StatusBadge status={r.status} chosen={r.chosen} />
+          <span className="flex items-center gap-2">
+            <OutcomeBadge outcome={r.outcome} />
+            <StatusBadge status={r.status} chosen={r.chosen} />
+          </span>
         </div>
         {r.amendments.length > 0 && (
           <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">

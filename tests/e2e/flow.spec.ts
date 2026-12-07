@@ -98,6 +98,20 @@ test("chair approves and chooses the resolution, which awards 3 points", async (
 
   await page.goto("/delegate/GA/resolutions");
   await expect(page.getByText(topicMarker)).toBeVisible();
+
+  // After the vote, the chair records the result and delegates see it on the resolution's card.
+  await login(page, "chair");
+  await page.goto("/chair/GA/resolutions?status=chosen");
+  const voted = page.getByTestId("chair-resolution").filter({ hasText: resolutionRef });
+  await voted.getByTestId("vote-outcome").getByRole("button", { name: "Passed" }).click();
+  await expect(voted.getByTestId("vote-outcome").getByRole("button", { name: "Passed" })).toHaveAttribute("aria-pressed", "true");
+  await logout(page);
+  await page.goto("/delegate/GA/resolutions");
+  const resoCard = page.getByTestId("resolution-card").filter({ hasText: topicMarker });
+  await expect(resoCard).toContainText("Passed");
+  await expect(resoCard).toContainText("France");
+  await resoCard.getByRole("link", { name: "View document" }).click();
+  await expect(page).toHaveURL(/\/delegate\/GA\/resolutions\/[^/?#]+$/);
 });
 
 test("delegate amends; amendment appears publicly only after approval; choosing scores", async ({ page }) => {

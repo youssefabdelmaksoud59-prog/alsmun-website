@@ -48,8 +48,9 @@ export async function reviewSubmission(kind: Kind, id: string, decision: Decisio
       reviewedAt: decision === "PENDING" ? null : new Date(),
       ...(decision !== "APPROVED" ? { chosen: false, chosenAt: null } : {}),
     };
+    const clearVote = kind === "resolution" && decision !== "APPROVED" ? { outcome: null, outcomeAt: null } : {};
     await db.$transaction(async (tx) => {
-      if (kind === "resolution") await tx.resolution.update({ where: { id }, data });
+      if (kind === "resolution") await tx.resolution.update({ where: { id }, data: { ...data, ...clearVote } });
       else await tx.amendment.update({ where: { id }, data });
       if (decision !== "APPROVED") {
         await tx.scoreEvent.deleteMany({ where: kind === "resolution" ? { resolutionId: id } : { amendmentId: id } });
@@ -85,6 +86,19 @@ export async function setChosen(kind: Kind, id: string, chosen: boolean): Promis
         await tx.scoreEvent.deleteMany({ where: link });
       }
     });
+    refresh();
+    return { ok: true } as const;
+  });
+}
+
+/** Records how the committee voted on a resolution; null clears it. */
+export async function setOutcome(id: string, outcome: "PASSED" | "FAILED" | null): Promise<Result> {
+  return guard(async () => {
+    const item = await loadItem("resolution", id);
+    await assertCommitteeAccess(item.committeeId);
+    if (outcome && item.status !== "APPROVED") throw new Error("Approve the resolution before recording its vote.");
+    if (outcome !== null && outcome !== "PASSED" && outcome !== "FAILED") throw new Error("Unknown vote result.");
+    await db.resolution.update({ where: { id }, data: { outcome, outcomeAt: outcome ? new Date() : null } });
     refresh();
     return { ok: true } as const;
   });

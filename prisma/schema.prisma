@@ -13,6 +13,12 @@ enum ReviewStatus {
   REJECTED
 }
 
+/// The committee's vote on a resolution, set by a chair after voting procedure.
+enum VoteOutcome {
+  PASSED
+  FAILED
+}
+
 enum AmendmentAction {
   ADD
   MODIFY
@@ -93,6 +99,8 @@ model Resolution {
   chosen           Boolean      @default(false)
   chosenAt         DateTime?
   reviewedAt       DateTime?
+  outcome          VoteOutcome?
+  outcomeAt        DateTime?
   createdAt        DateTime     @default(now())
   updatedAt        DateTime     @updatedAt
 
