@@ -6,6 +6,7 @@ import { Prisma, type ScoreType } from "@prisma/client";
 import { db } from "@/lib/db";
 import { assertCommitteeAccess } from "@/lib/auth";
 import { POINTS } from "@/lib/scoring";
+import { applyAmendment } from "@/lib/amendment-apply";
 import { fieldErrors, str, type FormState } from "@/lib/form";
 
 type Result = { ok: true } | { ok: false; error: string };
@@ -41,6 +42,9 @@ export async function reviewSubmission(kind: Kind, id: string, decision: Decisio
   return guard(async () => {
     const item = await loadItem(kind, id);
     await assertCommitteeAccess(item.committeeId);
+    if (kind === "amendment" && decision !== "APPROVED" && (await db.amendment.findUnique({ where: { id }, select: { outcome: true } }))?.outcome === "PASSED") {
+      throw new Error("This amendment passed and is now part of the resolution, so it can’t be rejected or sent back.");
+    }
     const chairNote = note.trim().slice(0, 1000);
     const data = {
       status: decision,
@@ -48,10 +52,10 @@ export async function reviewSubmission(kind: Kind, id: string, decision: Decisio
       reviewedAt: decision === "PENDING" ? null : new Date(),
       ...(decision !== "APPROVED" ? { chosen: false, chosenAt: null } : {}),
     };
-    const clearVote = kind === "resolution" && decision !== "APPROVED" ? { outcome: null, outcomeAt: null } : {};
+    const clearVote = decision !== "APPROVED" ? { outcome: null, outcomeAt: null } : {};
     await db.$transaction(async (tx) => {
       if (kind === "resolution") await tx.resolution.update({ where: { id }, data: { ...data, ...clearVote } });
-      else await tx.amendment.update({ where: { id }, data });
+      else await tx.amendment.update({ where: { id }, data: { ...data, ...clearVote } });
       if (decision !== "APPROVED") {
         await tx.scoreEvent.deleteMany({ where: kind === "resolution" ? { resolutionId: id } : { amendmentId: id } });
       }
@@ -99,6 +103,45 @@ export async function setOutcome(id: string, outcome: "PASSED" | "FAILED" | null
     if (outcome && item.status !== "APPROVED") throw new Error("Approve the resolution before recording its vote.");
     if (outcome !== null && outcome !== "PASSED" && outcome !== "FAILED") throw new Error("Unknown vote result.");
     await db.resolution.update({ where: { id }, data: { outcome, outcomeAt: outcome ? new Date() : null } });
+    refresh();
+    return { ok: true } as const;
+  });
+}
+
+/**
+ * The committee's vote on an amendment. PASSED writes it into the resolution text (and re-points the
+ * other open amendments on that resolution); FAILED takes it off the resolution. Only FAILED can be undone.
+ */
+export async function setAmendmentOutcome(id: string, outcome: "PASSED" | "FAILED" | null): Promise<Result> {
+  return guard(async () => {
+    const a = await db.amendment.findUnique({ where: { id } });
+    if (!a) throw new Error("That amendment no longer exists.");
+    await assertCommitteeAccess(a.committeeId);
+    if (a.outcome === "PASSED") throw new Error("This amendment already passed and is part of the resolution.");
+    if (outcome !== null && outcome !== "PASSED" && outcome !== "FAILED") throw new Error("Unknown vote result.");
+    if (outcome && a.status !== "APPROVED") throw new Error("Approve the amendment before recording its vote.");
+
+    if (outcome !== "PASSED" || !a.resolutionId) {
+      await db.amendment.update({ where: { id }, data: { outcome, outcomeAt: outcome ? new Date() : null } });
+      refresh();
+      return { ok: true } as const;
+    }
+
+    const resolutionId = a.resolutionId;
+    await db.$transaction(async (tx) => {
+      // One amendment at a time per resolution, so two chairs passing amendments can't overwrite each other.
+      await tx.$queryRaw`SELECT id FROM "Resolution" WHERE id = ${resolutionId} FOR UPDATE`;
+      const reso = await tx.resolution.findUniqueOrThrow({ where: { id: resolutionId } });
+      const open = await tx.amendment.findMany({
+        where: { resolutionId, outcome: null, status: { not: "REJECTED" }, id: { not: id } },
+        select: { id: true, action: true, clause: true, text: true, insertAfter: true },
+      });
+      const result = applyAmendment(reso.operative, a, open);
+      if (!result.ok) throw new Error(result.error);
+      await tx.resolution.update({ where: { id: resolutionId }, data: { operative: result.operative } });
+      for (const m of result.moved) await tx.amendment.update({ where: { id: m.id }, data: { clause: m.clause } });
+      await tx.amendment.update({ where: { id }, data: { outcome: "PASSED", outcomeAt: new Date() } });
+    });
     refresh();
     return { ok: true } as const;
   });

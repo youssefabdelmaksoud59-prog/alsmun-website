@@ -19,7 +19,7 @@ async function load(id: string, code: string) {
       committee: true,
       delegation: true,
       amendments: {
-        where: { status: "APPROVED" },
+        where: { status: "APPROVED", OR: [{ outcome: null }, { outcome: "PASSED" }] },
         orderBy: [{ chosen: "desc" }, { number: "asc" }],
         include: { committee: { select: { code: true } }, delegation: { select: { name: true } }, resolution: { select: { number: true } } },
       },
@@ -40,7 +40,9 @@ export default async function ResolutionPage({ params, searchParams }: { params:
   if (!r) notFound();
   const ref = resolutionRef(r.committee.code, r.number);
   const base = `${delegateBase(r.committee.code)}/resolutions/${r.id}`;
-  const suggestions = clean ? undefined : r.amendments.map((a) => toSuggestion(a, r.committee.code));
+  const open = r.amendments.filter((a) => !a.outcome);
+  const passed = r.amendments.filter((a) => a.outcome === "PASSED");
+  const suggestions = clean ? undefined : open.map((a) => toSuggestion(a, r.committee.code));
   return (
     <div className="container-page max-w-4xl">
       <SuggestionFocus />
@@ -59,10 +61,10 @@ export default async function ResolutionPage({ params, searchParams }: { params:
             <StatusBadge status={r.status} chosen={r.chosen} />
           </span>
         </div>
-        {r.amendments.length > 0 && (
+        {open.length > 0 && (
           <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">
             {clean ? (
-              <span>Showing the resolution as submitted, without the {r.amendments.length} approved amendment{r.amendments.length === 1 ? "" : "s"}.</span>
+              <span>Showing the resolution without the {open.length} amendment{open.length === 1 ? "" : "s"} still to be voted on.</span>
             ) : (
               <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span>Approved amendments are shown as suggestions:</span>
@@ -87,13 +89,20 @@ export default async function ResolutionPage({ params, searchParams }: { params:
         />
       </div>
       <section className="no-print mt-8" aria-labelledby="am-h">
-        <h2 id="am-h" className="mb-3 text-lg font-bold">Approved amendments ({r.amendments.length})</h2>
-        {r.amendments.length === 0 ? (
-          <p className="text-sm text-slate-500">No approved amendments to this resolution yet.</p>
+        <h2 id="am-h" className="mb-3 text-lg font-bold">Amendments to vote on ({open.length})</h2>
+        {open.length === 0 ? (
+          <p className="text-sm text-slate-500">No approved amendments waiting for a vote.</p>
         ) : (
-          <div className="grid gap-4">{r.amendments.map((a) => <AmendmentCard key={a.id} a={a} href={clean ? `${base}#am-${a.id}` : `#am-${a.id}`} />)}</div>
+          <div className="grid gap-4">{open.map((a) => <AmendmentCard key={a.id} a={a} href={clean ? `${base}#am-${a.id}` : `#am-${a.id}`} />)}</div>
         )}
       </section>
+      {passed.length > 0 && (
+        <section className="no-print mt-8" aria-labelledby="passed-h">
+          <h2 id="passed-h" className="mb-1 text-lg font-bold">Passed amendments ({passed.length})</h2>
+          <p className="mb-3 text-sm text-slate-500">These are now part of the resolution text above.</p>
+          <div className="grid gap-4">{passed.map((a) => <AmendmentCard key={a.id} a={a} />)}</div>
+        </section>
+      )}
     </div>
   );
 }

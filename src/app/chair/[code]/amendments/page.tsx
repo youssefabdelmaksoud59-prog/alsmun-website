@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { AmendmentCard, toSuggestion } from "@/components/amendment-card";
 import { ResolutionDocument } from "@/components/resolution-document";
 import { PlacementPicker } from "@/components/chair/placement-picker";
+import { AmendmentVote } from "@/components/chair/amendment-vote";
 import { clauseOptions, placeSuggestions } from "@/lib/amendment-target";
 import { operativeClauses, parseOperativeClause } from "@/lib/thimun";
 import { resolutionRef } from "@/lib/codes";
@@ -42,8 +43,17 @@ export default async function ChairAmendments({ params, searchParams }: { params
             <AmendmentCard key={a.id} a={a}>
               {a.rationale && <p className="text-sm text-slate-600"><span className="font-semibold text-navy-900">Delegate’s reason: </span>{a.rationale}</p>}
               <p className="text-xs text-slate-500">Submitted {formatDateTime(a.createdAt)}</p>
-              {a.resolution && a.status !== "REJECTED" && <Placement a={a} committee={committee} />}
-              <ReviewActions kind="amendment" id={a.id} status={a.status} chosen={a.chosen} note={a.chairNote} />
+              {a.resolution && a.status !== "REJECTED" && !a.outcome && <Placement a={a} committee={committee} />}
+              {a.status === "APPROVED" && a.outcome !== "PASSED" && (
+                <AmendmentVote id={a.id} outcome={a.outcome} reference={a.resolution ? resolutionRef(committee.code, a.resolution.number) : null} />
+              )}
+              {a.outcome === "PASSED" ? (
+                <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900" data-testid="amendment-passed">
+                  Passed{a.resolution ? ` and written into ${resolutionRef(committee.code, a.resolution.number)}` : ""}. {a.chosen ? "Its 3 points stay with the delegation." : ""}
+                </p>
+              ) : (
+                <ReviewActions kind="amendment" id={a.id} status={a.status} chosen={a.chosen} note={a.chairNote} />
+              )}
             </AmendmentCard>
           ))}
         </div>
@@ -63,6 +73,7 @@ function Placement({
     action: AmendmentAction;
     clause: string;
     text: string;
+    insertAfter: string;
     chosen: boolean;
     status: ReviewStatus;
     delegation: { name: string };

@@ -23,6 +23,8 @@ enum AmendmentAction {
   ADD
   MODIFY
   STRIKE
+  /// Add words inside an existing clause (after `insertAfter`, or at its end)
+  INSERT
 }
 
 enum ScoreType {
@@ -126,12 +128,17 @@ model Amendment {
   clause       String
   action       AmendmentAction
   text         String          @default("")
+  /// INSERT only: the words in the clause after which `text` goes; empty = at the end of the clause
+  insertAfter  String          @default("")
   rationale    String          @default("")
   status       ReviewStatus    @default(PENDING)
   chairNote    String          @default("")
   chosen       Boolean         @default(false)
   chosenAt     DateTime?
   reviewedAt   DateTime?
+  /// The committee's vote. PASSED amendments have been written into the resolution text.
+  outcome      VoteOutcome?
+  outcomeAt    DateTime?
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
 

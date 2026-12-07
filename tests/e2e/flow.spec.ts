@@ -127,7 +127,7 @@ test("delegate amends; amendment appears publicly only after approval; choosing 
   await expect(page.getByLabel("THIMUN amendment guide").getByText("How a THIMUN amendment works")).toBeVisible();
   await page.getByLabel("Your delegation").selectOption({ label: "Japan" });
   await page.getByLabel("Resolution being amended").selectOption({ index: 1 });
-  await page.locator("fieldset").getByText("Modify", { exact: true }).click();
+  await page.locator("fieldset").getByText("Substitute", { exact: true }).click();
   await page.getByLabel("Clause", { exact: true }).fill("Clause 1, sub-clause b");
   const wording = `b) fund reception centres through a voluntary trust fund ${uid};`;
   await page.getByLabel("New wording of the clause").fill(wording);

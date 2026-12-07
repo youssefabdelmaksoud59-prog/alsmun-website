@@ -23,7 +23,7 @@ export default async function ChairResolutions({ params, searchParams }: { param
       include: {
         delegation: { select: { name: true } },
         _count: { select: { amendments: true } },
-        amendments: { where: { status: "APPROVED" }, orderBy: { number: "asc" }, include: { delegation: { select: { name: true } } } },
+        amendments: { where: { status: "APPROVED", outcome: null }, orderBy: { number: "asc" }, include: { delegation: { select: { name: true } } } },
       },
     }),
     db.resolution.groupBy({ by: ["status"], where, _count: true }),

@@ -57,7 +57,7 @@ export default async function ResolutionsPage({ params }: { params: Promise<{ co
   const resolutions = await db.resolution.findMany({
     where: { status: "APPROVED", committeeId: committee.id },
     orderBy: [{ chosen: "desc" }, { createdAt: "desc" }],
-    include: { delegation: { select: { name: true } }, _count: { select: { amendments: { where: { status: "APPROVED" } } } } },
+    include: { delegation: { select: { name: true } }, _count: { select: { amendments: { where: { status: "APPROVED", outcome: null } } } } },
     take: 300,
   });
   const agenda = agendaFor(committee.code, committee.topics).items.filter((i) => i.label);

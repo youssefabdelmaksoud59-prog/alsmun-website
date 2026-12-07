@@ -40,7 +40,7 @@ export default async function DelegateHub({ params }: { params: Promise<{ code: 
       take: 4,
     }),
     Promise.all([
-      db.amendment.count({ where: { committeeId: committee.id, status: "APPROVED" } }),
+      db.amendment.count({ where: { committeeId: committee.id, status: "APPROVED", OR: [{ outcome: null }, { outcome: "PASSED" }] } }),
       db.resolution.count({ where: { committeeId: committee.id, status: "APPROVED" } }),
       db.chairReport.count({ where: { committeeId: committee.id } }),
       db.crisisUpdate.count({ where: { committeeId: committee.id, publishAt: { lte: new Date() } } }),

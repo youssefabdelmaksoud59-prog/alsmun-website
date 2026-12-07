@@ -138,13 +138,14 @@ const amendmentSchema = z
     resolutionId: z.string().optional().default(""),
     resolutionRef: z.string().trim().max(120).optional().default(""),
     clause: z.string().trim().min(1, "Say which clause you are amending.").max(120),
-    action: z.enum(["ADD", "MODIFY", "STRIKE"], { error: "Choose add, modify or strike." }),
+    action: z.enum(["ADD", "MODIFY", "STRIKE", "INSERT"], { error: "Choose substitute, insert, add or strike." }),
     text: z.string().trim().max(5000, "That is too long.").optional().default(""),
+    insertAfter: z.string().trim().max(300, "That is too long.").optional().default(""),
     rationale: z.string().trim().max(2000, "That is too long.").optional().default(""),
   })
   .refine((v) => v.action === "STRIKE" || v.text.length > 0, {
     path: ["text"],
-    message: "Write the exact wording to add or the new wording for the clause.",
+    message: "Write the exact wording to add, insert or substitute.",
   })
   .refine((v) => v.resolutionId || v.resolutionRef, {
     path: ["resolutionId"],
@@ -185,6 +186,7 @@ async function saveAmendment(_prev: FormState<Submitted>, fd: FormData): Promise
         clause: v.clause,
         action: v.action,
         text: v.action === "STRIKE" ? "" : v.text,
+        insertAfter: v.action === "INSERT" ? v.insertAfter : "",
         rationale: v.rationale,
       },
     }),

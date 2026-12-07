@@ -64,12 +64,13 @@ export function AmendmentGuide() {
       <ul>
         <li><strong>The resolution</strong> it applies to.</li>
         <li><strong>The clause</strong>, by number, with a sub-clause if needed (for example <em>Clause 3, sub-clause b</em>).</li>
-        <li><strong>The action:</strong> <em>add</em> a new clause or sub-clause, <em>modify</em> existing wording, or <em>strike</em> (delete) it.</li>
+        <li><strong>The action:</strong> <em>substitute</em> a clause&rsquo;s wording, <em>insert</em> words into it, <em>add</em> a new clause or sub-clause, or <em>strike</em> (delete) it.</li>
         <li><strong>The exact new wording</strong>, written as it should appear in the resolution, with correct punctuation.</li>
       </ul>
       <h3>Examples</h3>
       <div className="mb-3 space-y-2 text-sm">
-        <div className="rounded-lg border border-slate-200 bg-white p-3"><p className="!mb-1 font-semibold !text-navy-900">Modify</p><p className="!mb-0">Modify clause 2 to read: &ldquo;2. <u>Urges</u> Member States to double funding for regional reception centres by 2030;&rdquo;</p></div>
+        <div className="rounded-lg border border-slate-200 bg-white p-3"><p className="!mb-1 font-semibold !text-navy-900">Substitute</p><p className="!mb-0">Substitute clause 2 to read: &ldquo;2. <u>Urges</u> Member States to double funding for regional reception centres by 2030;&rdquo;</p></div>
+        <div className="rounded-lg border border-slate-200 bg-white p-3"><p className="!mb-1 font-semibold !text-navy-900">Insert</p><p className="!mb-0">Insert the words &ldquo;and regional organisations&rdquo; after &ldquo;Member States&rdquo; in clause 3.</p></div>
         <div className="rounded-lg border border-slate-200 bg-white p-3"><p className="!mb-1 font-semibold !text-navy-900">Add</p><p className="!mb-0">Add a sub-clause c to clause 1: &ldquo;c) establish an independent monitoring body,&rdquo;</p></div>
         <div className="rounded-lg border border-slate-200 bg-white p-3"><p className="!mb-1 font-semibold !text-navy-900">Strike</p><p className="!mb-0">Strike clause 4.</p></div>
       </div>
@@ -77,7 +78,7 @@ export function AmendmentGuide() {
       <ul>
         <li>The chair decides whether an amendment is in order and when it is debated.</li>
         <li>An amendment to the second degree (amending an amendment) is only allowed if the chair permits it.</li>
-        <li>Amendments are not friendly or unfriendly at THIMUN: every amendment is voted on.</li>
+        <li>Amendments are not friendly or unfriendly at THIMUN: every amendment is voted on. If it passes, it becomes part of the resolution; if it fails, it is dropped.</li>
       </ul>
       <div className="mt-4">
         <PhraseList title="Operative phrases" phrases={OPERATIVE_PHRASES} style="underline" />

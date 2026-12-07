@@ -12,7 +12,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     include: {
       committee: { select: { code: true, name: true } },
       delegation: { select: { name: true } },
-      amendments: { where: { status: "APPROVED" }, orderBy: { number: "asc" }, include: { delegation: { select: { name: true } } } },
+      amendments: { where: { status: "APPROVED", outcome: null }, orderBy: { number: "asc" }, include: { delegation: { select: { name: true } } } },
     },
   });
   if (!r) return Response.json({ error: "Not found" }, { status: 404 });

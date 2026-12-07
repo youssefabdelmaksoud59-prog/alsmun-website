@@ -25,7 +25,7 @@ export const labelCore = (label: string) => label.replace(/[().\s]/g, "").toLowe
 
 export function parseClauseTarget(input: string): ClauseTarget | null {
   let s = ` ${input.toLowerCase()} `;
-  if (/preamb/.test(s)) return null;
+  if (/preamb/.test(s) || /^\s*struck by/.test(s)) return null;
   s = s
     .replace(/sub[\s-]*sub[\s-]*clauses?/g, " ssc ")
     .replace(/sub[\s-]*clauses?/g, " sc ")
@@ -85,6 +85,8 @@ export type Suggestion = {
   action: AmendmentAction;
   clause: string;
   text: string;
+  /** INSERT only: the words after which `text` goes ("" = at the end of the clause). */
+  insertAfter?: string;
   by: string;
   chosen: boolean;
 };
@@ -105,18 +107,39 @@ export type Placement = {
 const push = (m: Map<string, Suggestion[]>, k: string, s: Suggestion) => m.set(k, [...(m.get(k) ?? []), s]);
 
 /** Index path for a target, or null when the clause or a sub-clause label isn't in the text. */
-function locate(op: OperativeClause[], clause: number, subs: string[]): { key: string; children: SubClause[] } | null {
+function locate(op: OperativeClause[], clause: number, subs: string[]): { key: string; text: string; children: SubClause[] } | null {
   const top = op[clause - 1];
   if (!top) return null;
   let key = String(clause - 1);
+  let text = top.text;
   let children = top.subs;
   for (const label of subs) {
     const i = children.findIndex((c) => labelCore(c.label) === label);
     if (i === -1) return null;
     key += `.${i}`;
+    text = children[i].text;
     children = children[i].children;
   }
-  return { key, children };
+  return { key, text, children };
+}
+
+/**
+ * Put `words` into a clause after the first occurrence of `after` (any case), or at the end
+ * of the clause before its closing punctuation when `after` is empty. Null if `after` isn't there.
+ */
+export function insertWords(text: string, after: string, words: string): string | null {
+  const w = words.trim().replace(/\s+/g, " ");
+  if (!w) return text;
+  const anchor = after.trim();
+  if (!anchor) {
+    const m = /^([\s\S]*?)([;,.:]?)(\s*)$/.exec(text)!;
+    return `${m[1].trimEnd()} ${w}${m[2]}${m[3]}`;
+  }
+  const at = text.toLowerCase().indexOf(anchor.toLowerCase());
+  if (at === -1) return null;
+  const end = at + anchor.length;
+  const rest = text.slice(end);
+  return `${text.slice(0, end)} ${w}${rest && !/^[\s,;.:)]/.test(rest) ? " " : ""}${rest}`;
 }
 
 function nextLabel(siblings: SubClause[], depth: number) {
@@ -146,7 +169,7 @@ export function placeSuggestions(op: OperativeClause[], suggestions: Suggestion[
     if (!t) { p.unplaced.push(s); continue; }
     if (s.action !== "ADD") {
       const at = locate(op, t.clause, t.subs);
-      if (at) push(p.edits, at.key, s);
+      if (at && (s.action !== "INSERT" || insertWords(at.text, s.insertAfter ?? "", s.text) !== null)) push(p.edits, at.key, s);
       else p.unplaced.push(s);
       continue;
     }

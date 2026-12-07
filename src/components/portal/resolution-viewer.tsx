@@ -21,8 +21,8 @@ type Doc = {
 };
 
 const REFRESH_MS = 60_000;
-const ACTION_WORD: Record<Suggestion["action"], string> = { ADD: "Add", MODIFY: "Modify", STRIKE: "Strike" };
-const ACTION_DOT: Record<Suggestion["action"], string> = { ADD: "bg-emerald-500", MODIFY: "bg-sky-500", STRIKE: "bg-red-500" };
+const ACTION_WORD: Record<Suggestion["action"], string> = { ADD: "Add", MODIFY: "Substitute", STRIKE: "Strike", INSERT: "Insert" };
+const ACTION_DOT: Record<Suggestion["action"], string> = { ADD: "bg-emerald-500", MODIFY: "bg-sky-500", STRIKE: "bg-red-500", INSERT: "bg-emerald-500" };
 
 function Icon({ d, size = 16 }: { d: string; size?: number }) {
   return (

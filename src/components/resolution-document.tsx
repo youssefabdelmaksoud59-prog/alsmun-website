@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { diffWords, placeSuggestions, stripLeadingLabel, suggestionClause, type Placement, type Suggestion } from "@/lib/amendment-target";
+import { diffWords, insertWords, placeSuggestions, stripLeadingLabel, suggestionClause, type Placement, type Suggestion } from "@/lib/amendment-target";
 import {
   openingPhrase,
   operativeClauses,
@@ -28,8 +28,8 @@ function Lead({ text, kind }: { text: string; kind: "preambulatory" | "operative
  */
 type Ctx = { place: Placement | null };
 
-const ACTION_WORD: Record<Suggestion["action"], string> = { ADD: "Add", MODIFY: "Modify", STRIKE: "Strike" };
-const KIND_CLASS: Record<Suggestion["action"], string> = { ADD: "sugg-add", MODIFY: "sugg-modify", STRIKE: "sugg-strike" };
+const ACTION_WORD: Record<Suggestion["action"], string> = { ADD: "Add", MODIFY: "Substitute", STRIKE: "Strike", INSERT: "Insert" };
+const KIND_CLASS: Record<Suggestion["action"], string> = { ADD: "sugg-add", MODIFY: "sugg-modify", STRIKE: "sugg-strike", INSERT: "sugg-add" };
 
 function Chip({ s }: { s: Suggestion }) {
   return (
@@ -88,10 +88,10 @@ function Node({ label, text, subs, path, depth, top, ctx }: { label: string; tex
             </div>
           );
         }
-        const next = stripLeadingLabel(s.text);
-        const whole = next.includes("\n") && subs.length > 0;
+        const next = s.action === "INSERT" ? (insertWords(text, s.insertAfter ?? "", s.text) ?? text) : stripLeadingLabel(s.text);
+        const whole = s.action === "MODIFY" && next.includes("\n") && subs.length > 0;
         return (
-          <div key={s.id} id={`am-${s.id}`} className="sugg sugg-modify">
+          <div key={s.id} id={`am-${s.id}`} className={`sugg ${KIND_CLASS[s.action]}`}>
             <Chip s={s} />
             {whole ? (
               <p className="reso-line">
@@ -229,7 +229,7 @@ export function ResolutionDocument({
               <Chip s={s} />
               <p className="reso-line">
                 <span className="font-sans text-xs font-semibold text-slate-500">{s.clause}: </span>
-                {s.action === "STRIKE" ? <del>strike this clause</del> : <ins>{s.text}</ins>}
+                {s.action === "STRIKE" ? <del>strike this clause</del> : s.action === "INSERT" ? <><ins>{s.text}</ins>{s.insertAfter ? ` after “${s.insertAfter}”` : " at the end"}</> : <ins>{s.text}</ins>}
               </p>
             </div>
           ))}
