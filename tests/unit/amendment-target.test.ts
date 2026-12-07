@@ -83,6 +83,13 @@ describe("placeSuggestions", () => {
 });
 
 describe("diffWords", () => {
+  it("folds a lone common word into the change around it", () => {
+    expect(diffWords("train police and prosecutors,", "train and equip police, prosecutors and judges,")).toEqual([
+      { kind: "same", text: "train " },
+      { kind: "del", text: "police and prosecutors," },
+      { kind: "ins", text: "and equip police, prosecutors and judges," },
+    ]);
+  });
   it("marks only the changed words", () => {
     const d = diffWords("train police,", "train and equip police,");
     expect(d).toEqual([

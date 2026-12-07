@@ -269,6 +269,26 @@ export function diffWords(a: string, b: string): DiffPart[] {
   }
   while (i < n) add("del", A[i++]);
   while (j < m) add("ins", B[j++]);
+  return tidy(out);
+}
+
+/** A lone common word between two changes reads better as part of one change: "~~police and prosecutors~~ equip police…". */
+function tidy(parts: DiffPart[]): DiffPart[] {
+  const out: DiffPart[] = [];
+  let del = "", ins = "";
+  const flush = () => {
+    if (del) out.push({ kind: "del", text: del });
+    if (ins) out.push({ kind: "ins", text: ins });
+    del = ins = "";
+  };
+  parts.forEach((p, k) => {
+    const lone = p.kind === "same" && p.text.trim().split(/\s+/).length === 1 && k > 0 && k < parts.length - 1;
+    if (p.kind === "del") del += p.text;
+    else if (p.kind === "ins") ins += p.text;
+    else if (lone && (del || ins)) { del += p.text; ins += p.text; }
+    else { flush(); out.push(p); }
+  });
+  flush();
   return out;
 }
 
