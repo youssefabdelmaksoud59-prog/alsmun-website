@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { waitForSaves } from "./helpers";
 
 const uid = Date.now().toString(36).slice(-5);
 const GA_CODE = "ga-demo-code";
@@ -45,7 +46,7 @@ test("delegate submits a resolution and it stays hidden until approved", async (
   await page.goto("/delegate/GA/resolutions/submit");
   await expect(page.getByLabel("THIMUN resolution guide").getByText("How a THIMUN resolution is built")).toBeVisible();
   await page.getByLabel("Your delegation").selectOption({ label: "France" });
-  await page.getByLabel("Question of (topic)").selectOption("The question of climate refugees");
+  await page.getByLabel("Question of (topic)").selectOption("Addressing Hidden Forms of Human Trafficking and Strengthening Protection for Vulnerable Populations");
   await page.getByLabel("Co-submitters").fill(`Japan, Kenya ${topicMarker}`);
   await page.getByRole("textbox", { name: "Preambulatory clause 1", exact: true }).fill("Recalling the 1951 Refugee Convention,");
   await page.getByRole("button", { name: "+ Add preambulatory clause" }).click();
@@ -164,6 +165,8 @@ test("chair tallies points, undoes one, and totals update", async ({ page }) => 
   await row.getByRole("button", { name: "Add speech for Mexico" }).click();
   await row.getByRole("button", { name: "Add speech for Mexico" }).click();
   await expect(row.getByTestId("points-total")).toHaveText(String(before + 5));
+  // Each tap is saved in turn; the page says when all of them are stored.
+  await waitForSaves(page);
   await page.reload();
   await expect(page.getByTestId("points-row").filter({ hasText: "Mexico" }).getByTestId("points-total")).toHaveText(String(before + 5));
   await page.getByRole("button", { name: "Undo Speech for Mexico" }).first().click();
@@ -179,14 +182,12 @@ test("chair takes attendance", async ({ page }) => {
   await page.getByRole("radio", { name: "Present and voting: France" }).click();
   await page.getByRole("radio", { name: "Absent: Brazil" }).click();
   await page.getByRole("button", { name: "Mark unmarked present" }).click();
-  // The board updates instantly and saves in the background, so reload until the saved state comes back
-  // (a single immediate reload can land before the last save finishes).
-  await expect(async () => {
-    await page.reload();
-    await expect(page.getByRole("radio", { name: "Present and voting: France" })).toHaveAttribute("aria-checked", "true", { timeout: 1000 });
-    await expect(page.getByRole("radio", { name: "Absent: Brazil" })).toHaveAttribute("aria-checked", "true", { timeout: 1000 });
-    await expect(page.getByRole("radio", { name: "Present: Egypt" })).toHaveAttribute("aria-checked", "true", { timeout: 1000 });
-  }).toPass({ timeout: 15_000 });
+  // Let the three saves finish: reloading mid-request cancels it.
+  await waitForSaves(page);
+  await page.reload();
+  await expect(page.getByRole("radio", { name: "Present and voting: France" })).toHaveAttribute("aria-checked", "true");
+  await expect(page.getByRole("radio", { name: "Absent: Brazil" })).toHaveAttribute("aria-checked", "true");
+  await expect(page.getByRole("radio", { name: "Present: Egypt" })).toHaveAttribute("aria-checked", "true");
 });
 
 test("score sheet exports Excel and PDF", async ({ page }) => {

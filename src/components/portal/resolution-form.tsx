@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useMemo, useState } from "react";
+import { useActionState, useEffect, useMemo, useState } from "react";
 import { submitResolution } from "@/app/actions/public";
 import { checkResolution, joinClauses } from "@/lib/thimun";
 import { ResolutionDocument } from "@/components/resolution-document";
@@ -8,7 +8,7 @@ import { Alert } from "@/components/ui";
 import { DelegationPicker, useDelegationChoice } from "./delegation-picker";
 import { ClauseList } from "./clause-list";
 import { SubmissionSuccess } from "./submission-success";
-import { saveDelegation } from "./storage";
+import { clearResolutionDraft, loadResolutionDraft, saveDelegation, saveResolutionDraft } from "./storage";
 import type { PortalCommittee } from "./types";
 
 export function ResolutionForm({ committee }: { committee: PortalCommittee }) {
@@ -20,7 +20,30 @@ export function ResolutionForm({ committee }: { committee: PortalCommittee }) {
   const [pre, setPre] = useState<string[]>([""]);
   const [op, setOp] = useState<string[]>([""]);
   const [tab, setTab] = useState<"write" | "preview">("write");
-  const [dismissedKey, setDismissedKey] = useState(-1);
+  // The success screen a delegate closed with "Submit another", by its tracking code.
+  const [dismissedCode, setDismissedCode] = useState("");
+  const [draftLoaded, setDraftLoaded] = useState(false);
+  const [restored, setRestored] = useState(false);
+
+  // Bring back an unsent draft from this device, then keep saving it as the delegate types.
+  useEffect(() => {
+    const d = loadResolutionDraft(committee.id);
+    if (d) {
+      setTopic(d.topic ?? "");
+      setCoSubmitters(d.coSubmitters ?? "");
+      setPre(d.pre.length ? d.pre : [""]);
+      setOp(d.op.length ? d.op : [""]);
+      setRestored(true);
+    }
+    setDraftLoaded(true);
+  }, [committee.id]);
+  useEffect(() => {
+    if (draftLoaded) saveResolutionDraft(committee.id, { topic, coSubmitters, pre, op });
+  }, [draftLoaded, committee.id, topic, coSubmitters, pre, op]);
+  const submitted = !!(state?.ok && state.data);
+  useEffect(() => {
+    if (submitted) clearResolutionDraft(committee.id);
+  }, [submitted, committee.id]);
 
   const delegationName =
     committee.delegations.find((d) => d.id === choice.delegationId)?.name || choice.delegationName || "Your delegation";
@@ -29,18 +52,21 @@ export function ResolutionForm({ committee }: { committee: PortalCommittee }) {
   const issues = useMemo(() => checkResolution(preClean, opClean), [preClean.join("\u0000"), opClean.join("\u0000")]); // eslint-disable-line react-hooks/exhaustive-deps
   const errors = state && !state.ok ? state.fieldErrors : undefined;
 
-  if (state?.ok && state.data && dismissedKey !== formKey) {
+  if (state?.ok && state.data && state.data.code !== dismissedCode) {
+    const shownCode = state.data.code;
     return (
       <SubmissionSuccess
         kind="Resolution"
         code={state.data.code}
         reference={state.data.reference}
         onAnother={() => {
-          setDismissedKey(formKey);
+          setDismissedCode(shownCode);
           setFormKey((k) => k + 1);
           setPre([""]);
           setOp([""]);
           setCoSubmitters("");
+          setTopic("");
+          setRestored(false);
         }}
       />
     );
@@ -58,6 +84,25 @@ export function ResolutionForm({ committee }: { committee: PortalCommittee }) {
       <input type="hidden" name="operative" value={joinClauses(op)} />
 
       {state && !state.ok && <Alert kind="error">{state.error}</Alert>}
+      {restored && (
+        <p className="rounded-lg bg-sky-50 px-3 py-2 text-sm text-sky-900" data-testid="draft-restored">
+          We brought back the draft you were writing on this device.{" "}
+          <button
+            type="button"
+            className="font-semibold underline"
+            onClick={() => {
+              setPre([""]);
+              setOp([""]);
+              setCoSubmitters("");
+              setTopic("");
+              setRestored(false);
+              setFormKey((k) => k + 1);
+            }}
+          >
+            Start over
+          </button>
+        </p>
+      )}
 
       <section className="card card-pad space-y-4">
         <h2 className="text-base font-bold">1. Heading</h2>

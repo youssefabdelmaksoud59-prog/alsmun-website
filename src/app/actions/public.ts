@@ -17,33 +17,52 @@ async function resolveDelegation(committeeId: string, delegationId: string, dele
   }
   const name = delegationName.trim().replace(/\s+/g, " ");
   if (!name) return null;
-  // Free-text delegation is only allowed while the committee has no roster yet.
-  const count = await db.delegation.count({ where: { committeeId } });
   const existing = await db.delegation.findFirst({ where: { committeeId, name: { equals: name, mode: "insensitive" } } });
   if (existing) return existing;
-  if (count > 0) return null;
-  return db.delegation.create({ data: { committeeId, name } });
+  // Free-text delegation is only allowed while the chairs haven't added a roster yet.
+  // Names other delegates typed don't count as a roster, so the first delegate never locks out the rest.
+  const roster = await db.delegation.count({ where: { committeeId, selfAdded: false } });
+  if (roster > 0) return null;
+  try {
+    return await db.delegation.create({ data: { committeeId, name, selfAdded: true } });
+  } catch (e) {
+    // Two delegates of the same delegation submitting at once.
+    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {
+      return db.delegation.findFirst({ where: { committeeId, name: { equals: name, mode: "insensitive" } } });
+    }
+    throw e;
+  }
 }
 
-/** Insert with the next per-committee number, retrying if two submissions race for it. */
+/**
+ * Venues put every delegate behind one Wi-Fi address, so the per-address limit is generous and the
+ * tighter limit is per delegation.
+ */
+function submissionAllowed(ip: string, committeeId: string, delegation: string) {
+  const who = `${committeeId}:${delegation.trim().toLowerCase()}`;
+  return rateLimit(`sub-ip:${ip}`, 400, 10 * 60 * 1000) && rateLimit(`sub:${ip}:${who}`, 20, 10 * 60 * 1000);
+}
+
+/**
+ * Insert with the next per-committee number. A per-committee advisory lock makes concurrent submissions
+ * (a deadline rush) wait their turn instead of colliding on the same number.
+ */
 async function withNextNumber<T>(
   model: "resolution" | "amendment",
   committeeId: string,
-  create: (n: number) => Promise<T>,
+  create: (tx: Prisma.TransactionClient, n: number) => Promise<T>,
 ): Promise<T> {
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const agg =
-      model === "resolution"
-        ? await db.resolution.aggregate({ where: { committeeId }, _max: { number: true } })
-        : await db.amendment.aggregate({ where: { committeeId }, _max: { number: true } });
-    try {
-      return await create((agg._max.number ?? 0) + 1);
-    } catch (e) {
-      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") continue;
-      throw e;
-    }
-  }
-  throw new Error("Could not save. Please try again.");
+  return db.$transaction(
+    async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`${model}:${committeeId}`}))`;
+      const agg =
+        model === "resolution"
+          ? await tx.resolution.aggregate({ where: { committeeId }, _max: { number: true } })
+          : await tx.amendment.aggregate({ where: { committeeId }, _max: { number: true } });
+      return create(tx, (agg._max.number ?? 0) + 1);
+    },
+    { maxWait: 15_000, timeout: 20_000 },
+  );
 }
 
 const base = {
@@ -60,15 +79,32 @@ const resolutionSchema = z.object({
   operative: z.string().trim().min(1, "Add at least one operative clause.").max(40000, "That is too long."),
 });
 
-export async function submitResolution(_prev: FormState<Submitted>, fd: FormData): Promise<FormState<Submitted>> {
-  if (str(fd, "website")) return { ok: false, error: "Submission blocked." };
-  const ip = await clientIp();
-  if (!rateLimit(`sub:${ip}`, 20, 10 * 60 * 1000)) {
-    return { ok: false, error: "Too many submissions from this device. Please wait a few minutes." };
+/** Never let a database hiccup throw: the delegate keeps their form and gets a message instead of an error page. */
+async function safely(fn: () => Promise<FormState<Submitted>>): Promise<FormState<Submitted>> {
+  try {
+    return await fn();
+  } catch (e) {
+    console.error("Submission failed", e);
+    return { ok: false, error: "We couldn’t save that just now. Your text is still here, so please press submit again." };
   }
+}
+
+export async function submitResolution(prev: FormState<Submitted>, fd: FormData): Promise<FormState<Submitted>> {
+  return safely(() => saveResolution(prev, fd));
+}
+
+export async function submitAmendment(prev: FormState<Submitted>, fd: FormData): Promise<FormState<Submitted>> {
+  return safely(() => saveAmendment(prev, fd));
+}
+
+async function saveResolution(_prev: FormState<Submitted>, fd: FormData): Promise<FormState<Submitted>> {
+  if (str(fd, "website")) return { ok: false, error: "Submission blocked." };
   const parsed = resolutionSchema.safeParse(Object.fromEntries(fd));
   if (!parsed.success) return { ok: false, error: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error) };
   const v = parsed.data;
+  if (!submissionAllowed(await clientIp(), v.committeeId, v.delegationId || v.delegationName)) {
+    return { ok: false, error: "Too many submissions for this delegation. Please wait a few minutes." };
+  }
 
   const committee = await db.committee.findUnique({ where: { id: v.committeeId } });
   if (!committee) return { ok: false, error: "That committee no longer exists.", fieldErrors: { committeeId: "Choose your committee." } };
@@ -79,8 +115,8 @@ export async function submitResolution(_prev: FormState<Submitted>, fd: FormData
   }
 
   const code = trackingCode("R");
-  const reso = await withNextNumber("resolution", committee.id, (number) =>
-    db.resolution.create({
+  const reso = await withNextNumber("resolution", committee.id, (tx, number) =>
+    tx.resolution.create({
       data: {
         number,
         trackingCode: code,
@@ -115,15 +151,14 @@ const amendmentSchema = z
     message: "Say which resolution this amendment is for.",
   });
 
-export async function submitAmendment(_prev: FormState<Submitted>, fd: FormData): Promise<FormState<Submitted>> {
+async function saveAmendment(_prev: FormState<Submitted>, fd: FormData): Promise<FormState<Submitted>> {
   if (str(fd, "website")) return { ok: false, error: "Submission blocked." };
-  const ip = await clientIp();
-  if (!rateLimit(`sub:${ip}`, 20, 10 * 60 * 1000)) {
-    return { ok: false, error: "Too many submissions from this device. Please wait a few minutes." };
-  }
   const parsed = amendmentSchema.safeParse(Object.fromEntries(fd));
   if (!parsed.success) return { ok: false, error: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error) };
   const v = parsed.data;
+  if (!submissionAllowed(await clientIp(), v.committeeId, v.delegationId || v.delegationName)) {
+    return { ok: false, error: "Too many submissions for this delegation. Please wait a few minutes." };
+  }
 
   const committee = await db.committee.findUnique({ where: { id: v.committeeId } });
   if (!committee) return { ok: false, error: "That committee no longer exists.", fieldErrors: { committeeId: "Choose your committee." } };
@@ -138,8 +173,8 @@ export async function submitAmendment(_prev: FormState<Submitted>, fd: FormData)
   }
 
   const code = trackingCode("A");
-  const am = await withNextNumber("amendment", committee.id, (number) =>
-    db.amendment.create({
+  const am = await withNextNumber("amendment", committee.id, (tx, number) =>
+    tx.amendment.create({
       data: {
         number,
         trackingCode: code,

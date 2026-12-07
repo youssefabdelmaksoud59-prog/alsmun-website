@@ -17,7 +17,8 @@ const ACTIONS = [
 export function AmendmentForm({ committee, initialResolution }: { committee: PortalCommittee; initialResolution?: string }) {
   const [state, action, pending] = useActionState(submitAmendment, null);
   const [formKey, setFormKey] = useState(0);
-  const [dismissedKey, setDismissedKey] = useState(-1);
+  // The success screen a delegate closed with "Submit another", by its tracking code.
+  const [dismissedCode, setDismissedCode] = useState("");
   const choice = useDelegationChoice(committee);
   const [resolutionId, setResolutionId] = useState(initialResolution ?? "");
   const [resolutionRef, setResolutionRef] = useState("");
@@ -29,14 +30,15 @@ export function AmendmentForm({ committee, initialResolution }: { committee: Por
   const errors = state && !state.ok ? state.fieldErrors : undefined;
   const hasResolutions = committee.resolutions.length > 0;
 
-  if (state?.ok && state.data && dismissedKey !== formKey) {
+  if (state?.ok && state.data && state.data.code !== dismissedCode) {
+    const shownCode = state.data.code;
     return (
       <SubmissionSuccess
         kind="Amendment"
         code={state.data.code}
         reference={state.data.reference}
         onAnother={() => {
-          setDismissedKey(formKey);
+          setDismissedCode(shownCode);
           setFormKey((k) => k + 1);
           setClause("");
           setText("");

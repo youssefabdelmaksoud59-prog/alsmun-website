@@ -20,11 +20,11 @@ import {
   startOwnerSession,
   startSecretariatSession,
 } from "@/lib/auth";
-import { clientIp, isLimited, recordHit } from "@/lib/rate-limit";
+import { clientIp } from "@/lib/rate-limit";
+import { tooManyWrongCodes, recordWrongCode } from "@/lib/code-attempts";
 import { str, type FormState } from "@/lib/form";
 
-const WINDOW = 15 * 60 * 1000;
-const TOO_MANY = "Too many wrong codes from this device. Please wait 15 minutes and try again.";
+const TOO_MANY = "Too many wrong codes from this network. Please wait 15 minutes and try again.";
 
 function isLocalPath(p: string) {
   return p.startsWith("/") && !p.startsWith("//");
@@ -32,12 +32,12 @@ function isLocalPath(p: string) {
 
 export async function chairLogin(_prev: FormState, fd: FormData): Promise<FormState> {
   const ip = await clientIp();
-  if (isLimited(`code:${ip}`, 12)) return { ok: false, error: TOO_MANY };
+  if (await tooManyWrongCodes(ip)) return { ok: false, error: TOO_MANY };
   const code = normaliseAccessCode(str(fd, "code"));
   if (!code) return { ok: false, error: "Enter your chair code." };
   const committee = await db.committee.findFirst({ where: { chairCode: { equals: code, mode: "insensitive" } } });
   if (!committee) {
-    recordHit(`code:${ip}`, WINDOW);
+    await recordWrongCode(ip);
     return { ok: false, error: "That chair code isn’t right. Check it with the secretariat." };
   }
   await startChairSession(committee);
@@ -48,13 +48,13 @@ export async function chairLogin(_prev: FormState, fd: FormData): Promise<FormSt
 
 export async function secretariatLogin(_prev: FormState, fd: FormData): Promise<FormState> {
   const ip = await clientIp();
-  if (isLimited(`code:${ip}`, 12)) return { ok: false, error: TOO_MANY };
+  if (await tooManyWrongCodes(ip)) return { ok: false, error: TOO_MANY };
   const code = str(fd, "code");
   if (!code.trim()) return { ok: false, error: "Enter the secretariat code." };
   if (!(await secretariatCodeHash())) redirect("/setup");
   const { ok, version } = await checkSecretariatCode(code);
   if (!ok) {
-    recordHit(`code:${ip}`, WINDOW);
+    await recordWrongCode(ip);
     return { ok: false, error: "That secretariat code isn’t right." };
   }
   await startSecretariatSession(version);
@@ -64,13 +64,13 @@ export async function secretariatLogin(_prev: FormState, fd: FormData): Promise<
 
 export async function ownerLogin(_prev: FormState, fd: FormData): Promise<FormState> {
   const ip = await clientIp();
-  if (isLimited(`code:${ip}`, 12)) return { ok: false, error: TOO_MANY };
+  if (await tooManyWrongCodes(ip)) return { ok: false, error: TOO_MANY };
   const code = str(fd, "code");
   if (!code.trim()) return { ok: false, error: "Enter the owner code." };
   if (!(await ownerCodeHash())) redirect("/setup");
   const { ok, version } = await checkOwnerCode(code);
   if (!ok) {
-    recordHit(`code:${ip}`, WINDOW);
+    await recordWrongCode(ip);
     return { ok: false, error: "That code isn’t right." };
   }
   await startOwnerSession(version);

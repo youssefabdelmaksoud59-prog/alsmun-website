@@ -1,7 +1,9 @@
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { PDFDocument, rgb } from "pdf-lib";
+import fontkit from "@pdf-lib/fontkit";
 import { readFile } from "fs/promises";
 import path from "path";
 import { getScoreSheet } from "@/lib/scoresheet";
+import { visualRuns } from "@/lib/bidi";
 import { committeeForExport, exportFileName } from "@/lib/export-auth";
 import { POINTS } from "@/lib/scoring";
 import { getSettings } from "@/lib/settings";
@@ -13,10 +15,16 @@ const BLUE = rgb(0.086, 0.247, 0.447);
 const GOLD = rgb(1, 0.953, 0.769);
 const GREY = rgb(0.39, 0.45, 0.55);
 
-/** Standard PDF fonts only cover WinAnsi; replace anything else so names never crash the export. */
-function safe(text: string) {
-  return text.normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^\x20-\x7E\xA0-\xFF]/g, "?");
+/**
+ * DejaVu Sans covers Latin, Arabic, Cyrillic, Greek and more, so names like مصر or Türkiye print as typed.
+ * Anything it can't draw (emoji, for example) is dropped so the export never fails.
+ */
+function makeSafe(font: { hasGlyphForCodePoint(cp: number): boolean }) {
+  return (text: string) =>
+    [...text.normalize("NFC")].filter((ch) => ch === " " || font.hasGlyphForCodePoint(ch.codePointAt(0)!)).join("").replace(/\s+/g, " ").trim();
 }
+
+const FONT_DIR = path.join(process.cwd(), "assets", "fonts");
 
 export async function GET(_req: Request, { params }: { params: Promise<{ code: string }> }) {
   const r = await committeeForExport((await params).code);
@@ -25,9 +33,25 @@ export async function GET(_req: Request, { params }: { params: Promise<{ code: s
   const [sheet, settings] = await Promise.all([getScoreSheet(committee.id), getSettings()]);
 
   const pdf = await PDFDocument.create();
+  type Font = Awaited<ReturnType<typeof pdf.embedFont>>;
+  type TextOpts = { x: number; y: number; size: number; font: Font; color: ReturnType<typeof rgb> };
+  /** Draws a line that may mix Arabic or Hebrew with Latin text, one script run at a time. */
+  const drawLine = (p: typeof page, text: string, o: TextOpts) => {
+    let x = o.x;
+    for (const run of visualRuns(text)) {
+      p.drawText(run, { ...o, x });
+      x += o.font.widthOfTextAtSize(run, o.size);
+    }
+  };
   pdf.setTitle(`${committee.code} score sheet`);
-  const font = await pdf.embedFont(StandardFonts.Helvetica);
-  const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
+  pdf.registerFontkit(fontkit);
+  const [regularBytes, boldBytes] = await Promise.all([
+    readFile(path.join(FONT_DIR, "DejaVuSans.ttf")),
+    readFile(path.join(FONT_DIR, "DejaVuSans-Bold.ttf")),
+  ]);
+  const font = await pdf.embedFont(regularBytes, { subset: true });
+  const bold = await pdf.embedFont(boldBytes, { subset: true });
+  const safe = makeSafe(fontkit.create(regularBytes));
   let logo: Awaited<ReturnType<typeof pdf.embedPng>> | null = null;
   try {
     logo = await pdf.embedPng(await readFile(path.join(process.cwd(), "public", "icon-192.png")));
@@ -55,8 +79,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ code: s
     if (first) {
       if (logo) page.drawImage(logo, { x: M, y: y - 44, width: 44, height: 44 });
       const x0 = logo ? M + 56 : M;
-      page.drawText(safe(settings.conferenceName), { x: x0, y: y - 16, size: 16, font: bold, color: NAVY });
-      page.drawText(safe(`${committee.code} · ${committee.name} · Score sheet`), { x: x0, y: y - 32, size: 11, font, color: BLUE });
+      drawLine(page, safe(settings.conferenceName), { x: x0, y: y - 16, size: 16, font: bold, color: NAVY });
+      drawLine(page, safe(`${committee.code} · ${committee.name} · Score sheet`), { x: x0, y: y - 32, size: 11, font, color: BLUE });
       page.drawText(safe(`Generated ${new Date().toUTCString()}   POI ${POINTS.POI} · Speech ${POINTS.SPEECH} · Amendment ${POINTS.AMENDMENT} · Resolution ${POINTS.RESOLUTION}`), { x: x0, y: y - 46, size: 8, font, color: GREY });
       y -= 64;
     }
@@ -86,10 +110,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ code: s
     let x = M;
     cols.forEach((c, j) => {
       const f = j === 7 || j === 0 ? bold : font;
-      let text = safe(values[j]);
-      while (f.widthOfTextAtSize(text, 9.5) > c.w - 10 && text.length > 3) text = text.slice(0, -2) + ".";
+      let text = safe(values[j]) || "?";
+      while (f.widthOfTextAtSize(text, 9.5) > c.w - 10 && text.length > 3) text = text.slice(0, -2) + "…";
       const tw = f.widthOfTextAtSize(text, 9.5);
-      page.drawText(text, { x: c.align === "c" ? x + (c.w - tw) / 2 : x + 6, y: y - 14, size: 9.5, font: f, color: NAVY });
+      drawLine(page, text, { x: c.align === "c" ? x + (c.w - tw) / 2 : x + 6, y: y - 14, size: 9.5, font: f, color: NAVY });
       x += c.w;
     });
     y -= rowH;

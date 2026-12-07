@@ -5,7 +5,7 @@ import { deleteCommittee, saveCommittee } from "@/app/actions/secretariat";
 import { Alert } from "@/components/ui";
 import { Field } from "@/components/forms/field";
 
-type C = { id: string; code: string; name: string; topics: string; sortOrder: number };
+type C = { id: string; code: string; name: string; description: string; topics: string; sortOrder: number };
 
 export function CommitteeForm({ committee, onDone }: { committee?: C; onDone?: () => void }) {
   const [state, action, pending] = useActionState(saveCommittee, null);
@@ -32,7 +32,10 @@ export function CommitteeForm({ committee, onDone }: { committee?: C; onDone?: (
       <Field label="Full name" name={`name-${p}`} error={e?.name}>
         <input id={`name-${p}`} name="name" className="input" defaultValue={committee?.name} required maxLength={120} placeholder="e.g. Human Rights Council" />
       </Field>
-      <Field label="Agenda topics" name={`topics-${p}`} hint="One per line.">
+      <Field label="Description" name={`description-${p}`} error={e?.description} hint="Shown to delegates on the committee page.">
+        <textarea id={`description-${p}`} name="description" className="input min-h-[70px]" defaultValue={committee?.description} maxLength={1000} />
+      </Field>
+      <Field label="Agenda topics" name={`topics-${p}`} hint="One per line. Start a line with ▸ for a note that isn’t a topic.">
         <textarea id={`topics-${p}`} name="topics" className="input min-h-[70px]" defaultValue={committee?.topics} />
       </Field>
       {state && !state.ok && <Alert kind="error">{state.error}</Alert>}

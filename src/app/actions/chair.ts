@@ -214,9 +214,12 @@ export async function addDelegations(_prev: FormState, fd: FormData): Promise<Fo
     ];
     if (names.length === 0) throw new Error("Type at least one delegation name.");
     if (names.length > 300) throw new Error("Add at most 300 at a time.");
-    const existing = await db.delegation.findMany({ where: { committeeId }, select: { name: true } });
-    const have = new Set(existing.map((e) => e.name.toLowerCase()));
+    const existing = await db.delegation.findMany({ where: { committeeId }, select: { id: true, name: true, selfAdded: true } });
+    const have = new Map(existing.map((e) => [e.name.toLowerCase(), e]));
     const fresh = names.filter((n) => !have.has(n.toLowerCase()));
+    // A name a delegate typed earlier joins the roster when the chair lists it too.
+    const adopt = names.map((n) => have.get(n.toLowerCase())).filter((e) => e?.selfAdded).map((e) => e!.id);
+    if (adopt.length) await db.delegation.updateMany({ where: { id: { in: adopt } }, data: { selfAdded: false } });
     if (fresh.length) await db.delegation.createMany({ data: fresh.map((name) => ({ committeeId, name })), skipDuplicates: true });
     refresh();
     const skipped = names.length - fresh.length;

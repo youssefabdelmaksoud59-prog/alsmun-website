@@ -72,6 +72,7 @@ const committeeSchema = z.object({
     .max(16, "Keep the code under 16 characters.")
     .regex(/^[A-Za-z0-9][A-Za-z0-9 \-]*$/, "Use letters, numbers, spaces or dashes."),
   name: z.string().trim().min(2, "Enter the full name.").max(120),
+  description: z.string().trim().max(1000, "Keep the description under 1,000 characters.").optional().default(""),
   topics: z.string().max(2000).optional().default(""),
   sortOrder: z.coerce.number().int().min(0).max(999).optional().default(0),
 });
@@ -85,6 +86,7 @@ export async function saveCommittee(_prev: FormState, fd: FormData): Promise<For
     const data = {
       code: v.code.toUpperCase().replace(/\s+/g, " "),
       name: v.name,
+      description: v.description,
       topics: v.topics.split("\n").map((t) => t.trim()).filter(Boolean).join("\n"),
       sortOrder: v.sortOrder,
     };

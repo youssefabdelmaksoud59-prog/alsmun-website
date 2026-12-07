@@ -14,7 +14,7 @@ export default async function CommitteesPage() {
       <section className="card overflow-hidden" aria-label="Committees">
         <ul className="divide-y divide-slate-100">
           {committees.map((c) => (
-            <CommitteeRow key={c.id} committee={{ id: c.id, code: c.code, name: c.name, topics: c.topics, sortOrder: c.sortOrder }}
+            <CommitteeRow key={c.id} committee={{ id: c.id, code: c.code, name: c.name, description: c.description, topics: c.topics, sortOrder: c.sortOrder }}
               counts={`${c._count.delegations} delegations · ${c.chairCode ? "chair code set" : "no chair code"}`} />
           ))}
           {committees.length === 0 && <li className="px-4 py-6 text-sm text-slate-500">No committees yet.</li>}

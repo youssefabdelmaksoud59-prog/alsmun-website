@@ -5,8 +5,8 @@ const nextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "5mb" },
   },
-  serverExternalPackages: ["exceljs"],
-  outputFileTracingIncludes: { "/api/scores/[code]/pdf": ["./public/icon-192.png"] },
+  serverExternalPackages: ["exceljs", "@pdf-lib/fontkit"],
+  outputFileTracingIncludes: { "/api/scores/[code]/pdf": ["./public/icon-192.png", "./assets/fonts/*.ttf"] },
   async redirects() {
     // Old links from before delegates picked their committee first.
     return [
