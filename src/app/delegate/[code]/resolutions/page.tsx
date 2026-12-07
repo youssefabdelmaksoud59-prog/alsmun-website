@@ -8,6 +8,7 @@ import { EmptyState, OutcomeBadge, PageHeader } from "@/components/ui";
 import { AutoRefresh } from "@/components/auto-refresh";
 import { agendaFor } from "@/lib/portal";
 import { formatDateTime } from "@/lib/time";
+import { ResolutionViewer } from "@/components/portal/resolution-viewer";
 
 export const metadata: Metadata = { title: "Resolutions" };
 export const dynamic = "force-dynamic";
@@ -112,10 +113,18 @@ export default async function ResolutionsPage({ params }: { params: Promise<{ co
                   </div>
                   <div className="flex-1" />
                   <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200/80 pt-4">
-                    <Link href={href} className="btn-primary btn-sm">
-                      <Icon d={ICON.eye} size={15} />
-                      View document
-                    </Link>
+                    <ResolutionViewer
+                      id={r.id}
+                      title={r.topic || `Resolution by ${r.delegation.name}`}
+                      pageHref={href}
+                      meta={
+                        <>
+                          <Chip icon={ICON.globe}>{r.delegation.name}</Chip>
+                          {label && <Chip icon={ICON.book}>{label}</Chip>}
+                          <OutcomeBadge outcome={r.outcome} />
+                        </>
+                      }
+                    />
                     {!r.outcome && (
                       <Link href={`${base}/amendments/submit?resolution=${r.id}`} className="btn-ghost btn-sm">Amend</Link>
                     )}

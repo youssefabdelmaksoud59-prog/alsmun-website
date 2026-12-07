@@ -206,7 +206,7 @@ export function ResolutionDocument({
       </dl>
       <p className="reso-committee">{committeeLine},</p>
       {pre.map((c, i) => (
-        <p key={`p${i}`} className="reso-preamb">
+        <p key={`p${i}`} className="reso-preamb" id={`pre-${i + 1}`}>
           <Lead text={c} kind="preambulatory" />
         </p>
       ))}
@@ -214,7 +214,7 @@ export function ResolutionDocument({
         {op.map((c, i) => (
           <Fragment key={`o${i}`}>
             {(ctx.place?.before.get(String(i)) ?? []).map((a) => <Inserted key={a.id} s={a} label={topLabel(a)} wrap="reso-op" />)}
-            <div className="reso-op">
+            <div className="reso-op" id={`op-${i + 1}`}>
               <Node label={`${i + 1}.`} text={c.text} subs={c.subs} path={String(i)} depth={0} top ctx={ctx} />
             </div>
           </Fragment>

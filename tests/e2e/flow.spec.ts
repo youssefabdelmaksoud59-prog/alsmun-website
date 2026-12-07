@@ -110,8 +110,16 @@ test("chair approves and chooses the resolution, which awards 3 points", async (
   const resoCard = page.getByTestId("resolution-card").filter({ hasText: topicMarker });
   await expect(resoCard).toContainText("Passed");
   await expect(resoCard).toContainText("France");
-  await resoCard.getByRole("link", { name: "View document" }).click();
-  await expect(page).toHaveURL(/\/delegate\/GA\/resolutions\/[^/?#]+$/);
+  await resoCard.getByRole("button", { name: "View document" }).click();
+  const viewer = page.getByTestId("resolution-viewer");
+  await expect(viewer.getByTestId("viewer-page")).toContainText("Calls upon");
+  await expect(viewer.getByTestId("viewer-sidebar")).toHaveCount(0);
+  await viewer.getByTestId("viewer-fullscreen").click();
+  const sidebar = viewer.getByTestId("viewer-sidebar");
+  await expect(sidebar).toContainText("Operative clauses");
+  await sidebar.getByRole("button", { name: /Calls upon/ }).first().click();
+  await viewer.getByRole("button", { name: "Close" }).click();
+  await expect(viewer).toHaveCount(0);
 });
 
 test("delegate amends; amendment appears publicly only after approval; choosing scores", async ({ page }) => {

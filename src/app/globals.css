@@ -62,10 +62,10 @@
     .reso-head dt { @apply inline-block; width: 10em; text-indent: 0; }
   }
   .reso-committee { @apply mb-3 font-bold uppercase tracking-wide; }
-  .reso-preamb { @apply mb-2.5; }
+  .reso-preamb { @apply mb-2.5; scroll-margin-top: 1.5rem; }
   .reso-preamb em { @apply italic; }
   .reso-ops { @apply mt-6; }
-  .reso-op { @apply mb-4; }
+  .reso-op { @apply mb-4; scroll-margin-top: 1.5rem; }
   .reso-line { white-space: pre-line; padding-left: 2.25em; text-indent: -2.25em; }
   .reso-label { display: inline-block; width: 2em; text-indent: 0; }
   .reso-op > .reso-line u { @apply underline underline-offset-2; }
