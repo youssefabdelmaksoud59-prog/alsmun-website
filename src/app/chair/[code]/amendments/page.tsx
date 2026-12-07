@@ -4,7 +4,7 @@ import { AmendmentCard, toSuggestion } from "@/components/amendment-card";
 import { ResolutionDocument } from "@/components/resolution-document";
 import { PlacementPicker } from "@/components/chair/placement-picker";
 import { AmendmentVote } from "@/components/chair/amendment-vote";
-import { clauseOptions, placeSuggestions } from "@/lib/amendment-target";
+import { clauseOptions, parseClauseTarget, placeSuggestions } from "@/lib/amendment-target";
 import { operativeClauses, parseOperativeClause } from "@/lib/thimun";
 import { resolutionRef } from "@/lib/codes";
 import { ReviewActions } from "@/components/chair/review-actions";
@@ -97,10 +97,18 @@ function Placement({
         </>
       ) : (
         <p className="text-sm text-amber-900">
-          The site can’t find “{a.clause}” in {ref}, so it will be listed under the resolution instead of in the text. Choose where it goes:
+          {a.action === "INSERT" && a.insertAfter && clauseOptions(op, "INSERT").some((o) => parseSame(o.value, a.clause))
+            ? <>The words “{a.insertAfter}” aren’t in {a.clause} of {ref}, so it will be listed under the resolution instead of in the text. Check the clause, or ask the delegate to resubmit with the right words:</>
+            : <>The site can’t find “{a.clause}” in {ref}, so it will be listed under the resolution instead of in the text. Choose where it goes:</>}
         </p>
       )}
       <PlacementPicker id={a.id} current={a.clause} options={clauseOptions(op, a.action)} open={!placed} />
     </div>
   );
+}
+
+/** Whether two clause references point at the same place. */
+function parseSame(a: string, b: string) {
+  const x = parseClauseTarget(a), y = parseClauseTarget(b);
+  return !!x && !!y && x.clause === y.clause && x.subs.join(".") === y.subs.join(".");
 }
