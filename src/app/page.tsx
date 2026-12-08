@@ -33,37 +33,41 @@ export default async function Home() {
   const settings = await getSettings();
   return (
     <>
-      <section className="relative overflow-hidden bg-navy-950 text-white">
-        <div className="pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "22px 22px" }} />
-        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-sky-500/20 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-gold-400/10 blur-3xl" aria-hidden />
-        <div className="container-page relative flex flex-col items-center gap-6 pb-28 pt-12 text-center sm:pt-16">
-          <Image src="/logo.png" alt={`${settings.conferenceName} crest`} width={160} height={160} priority className="h-32 w-32 rounded-full shadow-2xl ring-4 ring-gold-400/80 sm:h-40 sm:w-40" />
+      <section className="relative overflow-hidden bg-gradient-to-b from-navy-950 via-navy-950 to-navy-900 text-white">
+        <div className="pointer-events-none absolute inset-0 opacity-[0.06]" aria-hidden style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "22px 22px" }} />
+        <div className="pointer-events-none absolute left-1/2 top-0 h-[28rem] w-[44rem] -translate-x-1/2 rounded-full bg-sky-500/10 blur-3xl" aria-hidden />
+        <div className="container-page relative flex flex-col items-center gap-6 pb-24 pt-10 text-center sm:pb-28 sm:pt-16">
+          <Image src="/logo.png" alt={`${settings.conferenceName} crest`} width={160} height={160} priority className="h-28 w-28 rounded-full shadow-2xl shadow-black/40 ring-4 ring-gold-400/80 ring-offset-4 ring-offset-navy-950 sm:h-40 sm:w-40" />
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-sky-300">Model United Nations</p>
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-sky-300">Model United Nations</p>
             <h1 className="mt-2 font-display text-5xl font-bold tracking-wide text-white sm:text-6xl">
               {settings.conferenceName.split(" ").map((w, i) => (
                 <span key={i} className={i > 0 ? "text-gold-300" : ""}>{i > 0 ? " " : ""}{w}</span>
               ))}
             </h1>
+            <div className="mx-auto mt-4 flex items-center justify-center gap-3" aria-hidden>
+              <span className="h-px w-12 bg-gradient-to-r from-transparent to-gold-400" />
+              <span className="h-1.5 w-1.5 rotate-45 bg-gold-400" />
+              <span className="h-px w-12 bg-gradient-to-l from-transparent to-gold-400" />
+            </div>
             {(settings.dates || settings.venue) && (
-              <p className="mt-3 text-sm font-medium text-gold-200">{[settings.dates, settings.venue].filter(Boolean).join(" · ")}</p>
+              <p className="mt-4 text-sm font-semibold uppercase tracking-[0.15em] text-gold-200">{[settings.dates, settings.venue].filter(Boolean).join(" · ")}</p>
             )}
-            <p className="mt-6 text-xl font-semibold text-white">Are you a delegate, a chair or the secretariat?</p>
+            <p className="mt-6 text-lg font-medium text-slate-100 sm:text-xl">Are you a delegate, a chair or the secretariat?</p>
           </div>
         </div>
       </section>
 
-      <section className="container-page relative -mt-20" aria-label="Choose your role">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <section className="container-page relative -mt-16 sm:-mt-20" aria-label="Choose your role">
+        <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3">
           {ROLES.map((r) => (
-            <Link key={r.href} href={r.href} className={`card group flex flex-col p-6 transition hover:-translate-y-1 hover:shadow-xl ${r.gold ? "border-gold-400 ring-2 ring-gold-400" : "hover:border-navy-300"}`}>
-              <span className={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl ${r.gold ? "bg-gold-400 text-navy-950" : "bg-navy-900 text-gold-300"}`} aria-hidden>
+            <Link key={r.href} href={r.href} className={`card group grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-1 p-5 transition hover:-translate-y-1 hover:shadow-xl sm:p-6 md:flex md:flex-col md:items-stretch ${r.gold ? "border-gold-400 ring-2 ring-gold-400" : "hover:border-navy-300"}`}>
+              <span className={`flex h-11 w-11 items-center justify-center rounded-xl md:mb-4 md:h-12 md:w-12 ${r.gold ? "bg-gold-400 text-navy-950" : "bg-navy-900 text-gold-300"}`} aria-hidden>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={r.icon} /></svg>
               </span>
-              <span className="text-xl font-bold text-navy-950">{r.title}</span>
-              <span className="mt-1 flex-1 text-sm text-slate-600">{r.body}</span>
-              <span className={`mt-5 ${r.gold ? "btn-gold" : "btn-primary"} w-full`}>{r.cta} →</span>
+              <span className="text-lg font-bold text-navy-950 md:text-xl">{r.title}</span>
+              <span className="col-span-2 mt-2 text-sm text-slate-600 md:mt-1 md:flex-1">{r.body}</span>
+              <span className={`col-span-2 mt-4 md:mt-5 ${r.gold ? "btn-gold" : "btn-primary"} w-full`}>{r.cta} →</span>
             </Link>
           ))}
         </div>

@@ -51,11 +51,13 @@ export function SiteHeader({ name, user }: { name: string; user: { name: string;
               key={n.href}
               href={n.href}
               className={clsx(
-                "rounded-md px-3 py-2 text-sm font-medium transition hover:bg-white/10",
-                pathname.startsWith(n.href) ? "text-gold-300" : "text-slate-200",
+                "relative rounded-md px-3 py-2 text-sm font-medium transition hover:bg-white/10",
+                pathname.startsWith(n.href) ? "text-gold-300" : "text-slate-200 hover:text-white",
               )}
+              aria-current={pathname.startsWith(n.href) ? "page" : undefined}
             >
               {n.label}
+              {pathname.startsWith(n.href) && <span aria-hidden className="absolute inset-x-3 -bottom-[14px] h-[3px] rounded-t-full bg-gold-400" />}
             </Link>
           ))}
           {staffHref && (
@@ -87,8 +89,8 @@ export function SiteHeader({ name, user }: { name: string; user: { name: string;
                 key={n.href}
                 href={n.href}
                 className={clsx(
-                  "rounded-md px-3 py-3 text-base font-medium hover:bg-white/10",
-                  pathname.startsWith(n.href) ? "text-gold-300" : "text-slate-100",
+                  "rounded-md border-l-[3px] px-3 py-3 text-base font-medium hover:bg-white/10",
+                  pathname.startsWith(n.href) ? "border-gold-400 bg-white/5 text-gold-300" : "border-transparent text-slate-100",
                 )}
               >
                 {n.label}

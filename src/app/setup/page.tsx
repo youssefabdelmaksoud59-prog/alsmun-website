@@ -13,7 +13,7 @@ export default async function SetupPage() {
     <div className="container-page flex justify-center py-12 sm:py-20">
       <div className="card card-pad w-full max-w-md">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-600">First-time setup</p>
-        <h1 className="mt-1 text-xl font-bold">{ownerOnly ? "Choose the owner code" : "Choose your codes"}</h1>
+        <h1 className="mt-1 font-display text-xl font-bold tracking-wide">{ownerOnly ? "Choose the owner code" : "Choose your codes"}</h1>
         <p className="mb-6 mt-1 text-sm text-slate-500">
           This page only works once. The <strong>owner code</strong> is for you alone: it is the only way to change the secretariat code and the chair codes.
           {ownerOnly

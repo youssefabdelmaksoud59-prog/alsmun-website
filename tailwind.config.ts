@@ -9,13 +9,14 @@ export default {
         sky: { 50: "#eff8fd", 100: "#d9eefa", 200: "#b3ddf4", 300: "#7fc6ec", 400: "#4aaee2", 500: "#2894d0", 600: "#1a77ad" },
         gold: { 50: "#fffbea", 100: "#fff3c4", 200: "#ffe78a", 300: "#ffd84d", 400: "#fbc81f", 500: "#efb30a", 600: "#cc8a04", 700: "#a26207", 800: "#844d0d" },
         ink: "#0b0f17",
+        paper: "#f7f8fb",
       },
       fontFamily: {
         sans: ["'Inter Variable'", "Inter", "system-ui", "sans-serif"],
         display: ["Cinzel", "Georgia", "serif"],
       },
       boxShadow: {
-        card: "0 1px 2px rgba(11,31,61,.06), 0 4px 16px -4px rgba(11,31,61,.08)",
+        card: "0 1px 2px rgba(11,31,61,.05), 0 6px 20px -8px rgba(11,31,61,.12)",
       },
     },
   },

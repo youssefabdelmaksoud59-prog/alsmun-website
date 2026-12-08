@@ -11,8 +11,8 @@ export default async function SecretariatLayout({ children }: { children: React.
       <StaffBar user={user} />
       <div className="container-page">
         <div className="pb-3 pt-6">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-600">Secretariat</p>
-          <h1 className="text-2xl font-bold sm:text-3xl">Conference control</h1>
+          <p className="mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-gold-600"><span aria-hidden className="h-0.5 w-6 rounded-full bg-gold-400" />Secretariat</p>
+          <h1 className="font-display text-2xl font-bold tracking-wide sm:text-[2rem] sm:leading-tight">Conference control</h1>
         </div>
         <SecNav isOwner={user.isOwner} />
         <div className="pt-6">{children}</div>
