@@ -33,7 +33,7 @@ export function CodePage({ title, description, children }: { title: string; desc
       <div className="card card-pad w-full max-w-sm">
         <div className="mb-6 flex flex-col items-center text-center">
           <Image src="/logo.png" alt="" width={64} height={64} className="mb-3 h-16 w-16 rounded-full ring-2 ring-gold-400" />
-          <h1 className="font-display text-xl font-bold tracking-wide">{title}</h1>
+          <h1 className="text-xl font-bold">{title}</h1>
           <p className="mt-1 text-sm text-slate-500">{description}</p>
         </div>
         {children}
