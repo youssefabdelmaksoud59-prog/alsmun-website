@@ -12,13 +12,13 @@ export default async function DelegateCommitteeLayout({ children, params }: { ch
   return (
     <>
       <RememberCommittee code={committee.code} />
-      <div className="border-b border-navy-950 bg-navy-900 text-white">
+      <div className="border-b border-slate-200 bg-white">
         <div className="container-page flex items-center justify-between gap-3 py-2.5 text-sm">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span className="rounded-md bg-gold-400 px-2 py-0.5 text-xs font-bold tracking-wide text-navy-950">{committee.code}</span>
-            <span className="truncate font-medium text-slate-100">{committee.name}</span>
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="rounded-md bg-navy-900 px-2 py-0.5 text-xs font-bold text-gold-300">{committee.code}</span>
+            <span className="truncate font-medium text-navy-950">{committee.name}</span>
           </div>
-          <Link href="/delegate" className="shrink-0 font-semibold text-gold-300 hover:text-gold-200 hover:underline">Change committee</Link>
+          <Link href="/delegate" className="shrink-0 font-semibold text-navy-700 hover:underline">Change committee</Link>
         </div>
       </div>
       <AnnouncementBanners />

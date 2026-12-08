@@ -43,7 +43,7 @@
 
   .table-wrap { @apply relative overflow-x-auto rounded-xl border border-slate-200 bg-white; }
   .table { @apply w-full border-collapse text-sm; }
-  .table th { @apply bg-navy-50/60 px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-600; }
+  .table th { @apply bg-slate-50 px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-600; }
   .table td { @apply border-t border-slate-100 px-3 py-2.5 align-middle; }
 
   .prose-guide h3 { @apply mt-5 mb-2 text-base font-bold text-navy-900; }
