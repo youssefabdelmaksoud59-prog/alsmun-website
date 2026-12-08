@@ -54,7 +54,7 @@ export default async function DelegateHub({ params }: { params: Promise<{ code: 
     <div className="container-page">
       <AutoRefresh seconds={20} />
       <div className="pb-6 pt-8 sm:pt-10">
-        <p className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-gold-600">Delegate portal</p>
+        <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-gold-600"><span aria-hidden className="h-0.5 w-6 rounded-full bg-gold-400" />Delegate portal</p>
         <h1 className="text-2xl font-bold sm:text-3xl">{committee.name}</h1>
         {committee.description && <p className="mt-2 max-w-2xl text-[15px] text-slate-600">{committee.description}</p>}
       </div>

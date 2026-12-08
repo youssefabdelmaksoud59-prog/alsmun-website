@@ -8,7 +8,7 @@
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
-  body { @apply bg-slate-50 text-ink antialiased; font-feature-settings: "cv11", "ss01"; }
+  body { @apply bg-paper text-ink antialiased; font-feature-settings: "cv11", "ss01"; }
   :focus-visible { @apply outline-none ring-2 ring-sky-400 ring-offset-2 ring-offset-white; }
   h1, h2, h3 { @apply text-navy-950; }
 }
@@ -18,14 +18,14 @@
 
   .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 select-none; }
   .btn-sm { @apply min-h-8 px-3 py-1.5 text-xs; }
-  .btn-primary { @apply btn bg-navy-700 text-white hover:bg-navy-800 active:bg-navy-900; }
-  .btn-gold { @apply btn bg-gold-400 text-navy-950 hover:bg-gold-300 active:bg-gold-500; }
+  .btn-primary { @apply btn bg-navy-700 text-white shadow-sm shadow-navy-900/20 hover:bg-navy-800 active:bg-navy-900; }
+  .btn-gold { @apply btn bg-gold-400 text-navy-950 shadow-sm shadow-gold-700/20 hover:bg-gold-300 active:bg-gold-500; }
   .btn-outline { @apply btn border border-slate-300 bg-white text-navy-900 hover:bg-slate-50 active:bg-slate-100; }
   .btn-ghost { @apply btn text-navy-800 hover:bg-navy-50; }
   .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
   .btn-success { @apply btn bg-emerald-600 text-white hover:bg-emerald-700; }
 
-  .card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-card; }
+  .card { @apply rounded-2xl border border-slate-200/70 bg-white shadow-card; }
   .card-pad { @apply p-5 sm:p-6; }
 
   .label { @apply mb-1.5 block text-sm font-semibold text-navy-950; }

@@ -16,11 +16,11 @@ export default async function DelegatePickCommittee() {
       {committees.length === 0 ? (
         <p className="card card-pad text-sm text-slate-500">Committees will appear here once the secretariat sets them up.</p>
       ) : (
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <ul className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2">
           {committees.map((c) => (
-            <li key={c.id}>
-              <Link href={`/delegate/${encodeURIComponent(c.code)}`} className="card group flex items-center gap-4 p-4 transition hover:-translate-y-0.5 hover:border-navy-300 hover:shadow-lg">
-                <span className="inline-flex min-w-[5rem] justify-center rounded-lg bg-navy-900 px-2 py-2 text-sm font-bold tracking-wide text-gold-300">{c.code}</span>
+            <li key={c.id} className="flex">
+              <Link href={`/delegate/${encodeURIComponent(c.code)}`} className="card group flex min-h-[4.5rem] w-full items-center gap-4 p-4 transition hover:-translate-y-0.5 hover:border-navy-300 hover:shadow-lg">
+                <span className="inline-flex w-[5.5rem] shrink-0 justify-center rounded-lg bg-navy-900 px-2 py-2 text-sm font-bold tracking-wide text-gold-300">{c.code}</span>
                 <span className="flex-1 font-semibold text-navy-950 group-hover:text-navy-700">{c.name}</span>
                 <span aria-hidden className="text-slate-400 group-hover:text-navy-700">→</span>
               </Link>

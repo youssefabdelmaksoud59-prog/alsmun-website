@@ -24,7 +24,7 @@ export default async function ChairLayout({ children, params }: { children: Reac
       <LatestCrisis committeeId={committee.id} href={`/chair/${encodeURIComponent(committee.code)}/crisis`} />
       <div className="container-page">
         <div className="pb-3 pt-6">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-600">Chair panel</p>
+          <p className="mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-gold-600"><span aria-hidden className="h-0.5 w-6 rounded-full bg-gold-400" />Chair panel</p>
           <h1 className="text-2xl font-bold sm:text-3xl">
             <span className="mr-2 rounded-md bg-navy-900 px-2 py-0.5 align-middle text-lg text-gold-300 sm:text-xl">{committee.code}</span>
             <span className="align-middle">{committee.name}</span>
