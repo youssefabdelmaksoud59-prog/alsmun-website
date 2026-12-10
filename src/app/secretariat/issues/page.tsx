@@ -39,7 +39,7 @@ export default async function SecretariatIssues({ searchParams }: { searchParams
   const strikeMap = new Map(strikes.map((s) => [s.delegationId, s.count]));
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-      <AutoRefresh seconds={20} />
+      <AutoRefresh seconds={10} />
       <div className="space-y-6">
         <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           <div className="flex w-max gap-1 rounded-xl bg-slate-200/70 p-1">

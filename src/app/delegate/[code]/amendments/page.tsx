@@ -27,7 +27,7 @@ export default async function AmendmentsPage({ params }: { params: Promise<{ cod
   });
   return (
     <div className="container-page">
-      <AutoRefresh />
+      <AutoRefresh seconds={20} />
       <PageHeader
         eyebrow={committee.code}
         title="Amendments"

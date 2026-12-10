@@ -8,6 +8,7 @@ import { AmendmentCard, toSuggestion } from "@/components/amendment-card";
 import { OutcomeBadge, StatusBadge } from "@/components/ui";
 import { PrintButton } from "@/components/print-button";
 import { SuggestionFocus } from "@/components/suggestion-focus";
+import { AutoRefresh } from "@/components/auto-refresh";
 import { delegateBase } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
@@ -46,6 +47,7 @@ export default async function ResolutionPage({ params, searchParams }: { params:
   return (
     <div className="container-page max-w-4xl">
       <SuggestionFocus />
+      <AutoRefresh seconds={20} />
       <div className="no-print flex flex-wrap items-center justify-between gap-3 pb-4 pt-8">
         <Link href={`${delegateBase(r.committee.code)}/resolutions`} className="text-sm font-semibold text-navy-700 hover:underline">← All resolutions</Link>
         <div className="flex gap-2">

@@ -31,7 +31,7 @@ export default async function ChairAmendments({ params, searchParams }: { params
   const base = `/chair/${encodeURIComponent(committee.code)}/amendments`;
   return (
     <div>
-      <AutoRefresh seconds={20} />
+      <AutoRefresh seconds={10} />
       <StatusTabs base={base} active={tab} counts={{ pending: count("PENDING"), approved: count("APPROVED"), chosen, rejected: count("REJECTED") }} />
       {items.length === 0 ? (
         <EmptyState title={tab === "pending" ? "Nothing to review" : "No amendments here"}>
