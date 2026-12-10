@@ -54,6 +54,21 @@ Using a database from somewhere else? Set `DATABASE_URL` to its connection strin
 
 **Self-hosting instead:** `docker build -t alsmun .` then run it with the same environment variables. The container applies migrations on start.
 
+## Backups
+
+`.github/workflows/db-backup.yml` copies the whole live database every 3 hours (and on demand from
+Actions > Database backup > Run workflow), restores each copy into an empty database to prove it is
+complete, and keeps it for 30 days as an encrypted `.7z` download. It needs two repository secrets:
+`BACKUP_DATABASE_URL` (the direct connection string, `DATABASE_URL_UNPOOLED` in Vercel) and
+`BACKUP_PASSPHRASE` (opens the `.7z` files, so keep it safe; the repository is public).
+
+`.github/workflows/db-restore.yml` puts a backup back. "test copy" restores into a separate database,
+`alsmun_restore_test`, and leaves the live site alone. "LIVE site" replaces all live data, needs you to
+type `replace live data`, and saves a fresh backup of the live data first so it can be undone.
+
+By hand: `sh scripts/db/backup.sh "$URL" file.dump` and `sh scripts/db/restore.sh file.dump "$URL"`
+(use `pg_dump`/`pg_restore` of the same major version as the server).
+
 ## Local development
 
 ```bash
