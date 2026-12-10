@@ -11,7 +11,7 @@ export default async function ScoresPage({ params }: { params: Promise<{ code: s
   const api = `/api/scores/${encodeURIComponent(committee.code)}`;
   return (
     <div>
-      <AutoRefresh seconds={30} />
+      <AutoRefresh seconds={10} />
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-slate-600">
           Running totals. POI {POINTS.POI} · Speech {POINTS.SPEECH} · Amendment chosen {POINTS.AMENDMENT} · Resolution chosen {POINTS.RESOLUTION}

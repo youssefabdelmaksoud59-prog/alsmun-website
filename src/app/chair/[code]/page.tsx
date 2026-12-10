@@ -40,7 +40,7 @@ export default async function ChairOverview({ params }: { params: Promise<{ code
 
   return (
     <div className="space-y-8">
-      <AutoRefresh seconds={20} />
+      <AutoRefresh seconds={10} />
       {delegations === 0 && (
         <div className="rounded-xl border border-gold-300 bg-gold-50 px-4 py-3 text-sm text-navy-950">
           <strong>First step:</strong> add your committee’s delegations so delegates can pick theirs when submitting, and so you can take attendance and tally points.{" "}

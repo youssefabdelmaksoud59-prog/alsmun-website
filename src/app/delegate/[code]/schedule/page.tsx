@@ -26,7 +26,7 @@ export default async function SchedulePage({ params }: { params: Promise<{ code:
 
   return (
     <div className="container-page max-w-4xl">
-      <AutoRefresh seconds={60} />
+      <AutoRefresh seconds={30} fullEvery={60} />
       <PageHeader eyebrow={active.code} title="Schedule" description={`Sessions for ${active.code} and events for all delegates.`} />
       {items.length === 0 ? (
         <EmptyState title="The schedule hasn't been published yet">Check back soon.</EmptyState>

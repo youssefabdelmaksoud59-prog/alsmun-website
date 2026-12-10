@@ -65,7 +65,7 @@ export default async function ResolutionsPage({ params }: { params: Promise<{ co
 
   return (
     <div className="container-page">
-      <AutoRefresh seconds={45} />
+      <AutoRefresh seconds={20} />
       <PageHeader
         eyebrow={committee.code}
         title="Resolutions"

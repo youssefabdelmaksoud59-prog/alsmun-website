@@ -13,7 +13,7 @@ export default async function PointsPage({ params }: { params: Promise<{ code: s
   ]);
   return (
     <>
-      <AutoRefresh seconds={30} />
+      <AutoRefresh seconds={10} />
       <PointsBoard
         committeeId={committee.id}
         rows={sheet.map((r) => ({ id: r.delegationId, name: r.delegation, poi: r.poi, speech: r.speech, total: r.total }))}

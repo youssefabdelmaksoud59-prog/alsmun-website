@@ -33,7 +33,7 @@ export default async function ChairResolutions({ params, searchParams }: { param
   const base = `/chair/${encodeURIComponent(committee.code)}/resolutions`;
   return (
     <div>
-      <AutoRefresh seconds={30} />
+      <AutoRefresh seconds={10} />
       <StatusTabs base={base} active={tab} counts={{ pending: count("PENDING"), approved: count("APPROVED"), chosen, rejected: count("REJECTED") }} />
       {items.length === 0 ? (
         <EmptyState title={tab === "pending" ? "Nothing to review" : "No resolutions here"}>

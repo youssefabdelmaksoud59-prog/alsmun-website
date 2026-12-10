@@ -44,7 +44,7 @@ export default async function SecretariatHome() {
 
   return (
     <div className="space-y-6">
-      <AutoRefresh seconds={20} />
+      <AutoRefresh seconds={10} />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Open problems" value={openCount} href="/secretariat/issues" alert={openCount > 0} />
         <Stat label="Strikes given" value={strikes.reduce((s, r) => s + r.count, 0)} href="/secretariat/issues?show=strikes" />

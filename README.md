@@ -79,5 +79,6 @@ The end-to-end suite drives the full conference flow in a browser (role choice, 
 ## Notes
 
 - Uploaded chair reports are stored in the database, so no extra file storage service is needed.
+- Pages stay live on their own: open pages ask `/api/live` for a small fingerprint of their committee's data (delegates every 20 s, chairs and secretariat every 10 s, paused while the tab is hidden) and reload their data only when it changes. Vercel's CDN shares each answer for 5 s, so the server does that check about once per committee per 5 s however many people are watching.
 - Public submissions are rate limited per device and have a spam honeypot. Wrong chair or secretariat codes are rate limited per device.
 - Scores are kept as individual events, so every point can be audited and undone.
