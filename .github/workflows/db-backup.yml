@@ -1,0 +1,82 @@
+name: Database backup
+# Copies the whole live database every 3 hours (and whenever you press "Run workflow"),
+# checks that the copy restores cleanly, and keeps it for 30 days as an encrypted download.
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   BACKUP_DATABASE_URL  the live database's direct connection string (DATABASE_URL_UNPOOLED in Vercel)
+#   BACKUP_PASSPHRASE    a long password; you need it to open a backup, so keep it somewhere safe
+# The repository is public, so backups are only ever stored encrypted.
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      label:
+        description: "Optional note for this backup, e.g. before-dry-run"
+        required: false
+        default: ""
+permissions:
+  contents: read
+concurrency: db-backup
+defaults:
+  run:
+    shell: bash  # with pipefail, so a failed copy can't hide behind tee
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      # Empty scratch database used to prove each backup restores.
+      scratch:
+        image: postgres:18
+        env: { POSTGRES_USER: check, POSTGRES_PASSWORD: check, POSTGRES_DB: check }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U check -d check" --health-interval 5s --health-retries 10
+    env:
+      DB_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+      PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+      SCRATCH_URL: postgresql://check:check@localhost:5432/check
+      LABEL_IN: ${{ inputs.label }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the secrets are set
+        run: |
+          [ -n "$DB_URL" ] || { echo "::error::Add the BACKUP_DATABASE_URL repository secret."; exit 1; }
+          [ -n "$PASSPHRASE" ] || { echo "::error::Add the BACKUP_PASSPHRASE repository secret."; exit 1; }
+      - name: Match the database's Postgres version
+        run: |
+          # Tools must be the same major version as the server, or the copy can't be restored into it.
+          V=$(docker run --rm --network host -e DB_URL postgres:18 psql "$DB_URL" -XAtc "SHOW server_version_num")
+          echo "PGIMAGE=postgres:$((V / 10000))" >> "$GITHUB_ENV"; echo "Server is Postgres $((V / 10000))"
+      - name: Back up the live database
+        run: |
+          docker run --rm --network host -v "$PWD:/w" -w /w -e DB_URL "$PGIMAGE" \
+            sh -c 'sh scripts/db/backup.sh "$DB_URL" backup.dump' | tee live-counts.txt
+      - name: Check the backup restores completely
+        run: |
+          docker run --rm --network host -v "$PWD:/w" -w /w -e SCRATCH_URL "$PGIMAGE" \
+            sh -c 'sh scripts/db/restore.sh backup.dump "$SCRATCH_URL"' | tee restored-counts.txt
+          # Same tables, same row counts (the first line of each file is the status message).
+          if ! diff <(tail -n +2 live-counts.txt) <(tail -n +2 restored-counts.txt); then
+            echo "::error::The restored copy does not match the live database."; exit 1
+          fi
+      - name: Encrypt
+        run: |
+          STAMP=$(date -u +%Y-%m-%d_%H%M)UTC
+          LABEL=$(echo "$LABEL_IN" | tr " " "-" | tr -cd 'A-Za-z0-9_-' | cut -c1-40)
+          NAME="alsmun-db_${STAMP}${LABEL:+_$LABEL}"
+          echo "NAME=$NAME" >> "$GITHUB_ENV"
+          mv backup.dump "$NAME.dump"
+          7z a -t7z -mhe=on -p"$PASSPHRASE" "$NAME.7z" "$NAME.dump" > /dev/null
+          rm "$NAME.dump"
+          {
+            echo "### Backup $NAME"
+            echo "Checked: restored into an empty database with identical row counts."
+            echo '```'; tail -n +2 live-counts.txt; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db-backup
+          path: ${{ env.NAME }}.7z
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error

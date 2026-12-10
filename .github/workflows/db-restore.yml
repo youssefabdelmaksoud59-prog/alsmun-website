@@ -1,0 +1,106 @@
+name: Database restore
+# Puts a backup made by "Database backup" back into a database.
+#  - "test copy" (the default) restores into a separate database, alsmun_restore_test, on the same
+#    server. The live site is not touched. Use it to check that backups work.
+#  - "LIVE site" replaces ALL live data with the backup. Type "replace live data" to confirm.
+#    A fresh backup of the live data is taken first (artifact "safety-backup"), so this can be undone.
+on:
+  workflow_dispatch:
+    inputs:
+      backup_run:
+        description: "Run number of the backup to use (from the run's URL .../runs/NUMBER). Empty = latest backup."
+        required: false
+        default: ""
+      target:
+        description: "Where to restore it"
+        type: choice
+        options: ["test copy", "LIVE site"]
+        default: "test copy"
+      confirm:
+        description: 'For the LIVE site only: type  replace live data'
+        required: false
+        default: ""
+permissions:
+  contents: read
+  actions: read
+concurrency: db-backup
+defaults:
+  run:
+    shell: bash  # with pipefail, so a failed copy can't hide behind tee
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DB_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+      PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+      GH_TOKEN: ${{ github.token }}
+      TARGET: ${{ inputs.target }}
+      CONFIRM: ${{ inputs.confirm }}
+      BACKUP_RUN: ${{ inputs.backup_run }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the request
+        run: |
+          [ -n "$DB_URL" ] && [ -n "$PASSPHRASE" ] || { echo "::error::Add the BACKUP_DATABASE_URL and BACKUP_PASSPHRASE secrets."; exit 1; }
+          if [ "$TARGET" = "LIVE site" ] && [ "$CONFIRM" != "replace live data" ]; then
+            echo "::error::To restore over the live site, type: replace live data"; exit 1
+          fi
+      - name: Match the database's Postgres version
+        run: |
+          # Tools must be the same major version as the server, or the copy can't be restored into it.
+          V=$(docker run --rm --network host -e DB_URL postgres:18 psql "$DB_URL" -XAtc "SHOW server_version_num")
+          echo "PGIMAGE=postgres:$((V / 10000))" >> "$GITHUB_ENV"; echo "Server is Postgres $((V / 10000))"
+      - name: Find the backup
+        run: |
+          RUN=$(echo "$BACKUP_RUN" | tr -cd 0-9)
+          if [ -z "$RUN" ]; then
+            RUN=$(gh api "repos/${{ github.repository }}/actions/workflows/db-backup.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].id')
+          fi
+          [ -n "$RUN" ] && [ "$RUN" != "null" ] || { echo "::error::No successful backup found."; exit 1; }
+          echo "RUN=$RUN" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: db-backup
+          run-id: ${{ env.RUN }}
+          github-token: ${{ github.token }}
+          path: backup
+      - name: Decrypt
+        run: |
+          cd backup && 7z x -p"$PASSPHRASE" ./*.7z > /dev/null
+          F=$(ls ./*.dump); echo "DUMP=backup/${F#./}" >> "$GITHUB_ENV"; echo "Using ${F#./} from run $RUN"
+      - name: Choose the target database
+        run: |
+          if [ "$TARGET" = "LIVE site" ]; then
+            echo "TARGET_URL=$DB_URL" >> "$GITHUB_ENV"
+          else
+            TEST_URL=$(echo "$DB_URL" | sed -E 's#^(postgres(ql)?://[^/]+/)[^?]*#\1alsmun_restore_test#')
+            echo "::add-mask::$TEST_URL"
+            echo "TARGET_URL=$TEST_URL" >> "$GITHUB_ENV"
+            docker run --rm --network host -e DB_URL "$PGIMAGE" \
+              sh -c 'psql "$DB_URL" -X -q -c "CREATE DATABASE alsmun_restore_test"' || echo "(test database already exists)"
+          fi
+      - name: Safety backup of the live data first
+        if: inputs.target == 'LIVE site'
+        run: |
+          docker run --rm --network host -v "$PWD:/w" -w /w -e DB_URL "$PGIMAGE" \
+            sh -c 'sh scripts/db/backup.sh "$DB_URL" safety.dump'
+          NAME="alsmun-db_$(date -u +%Y-%m-%d_%H%M)UTC_before-restore"
+          mv safety.dump "$NAME.dump" && 7z a -t7z -mhe=on -p"$PASSPHRASE" "$NAME.7z" "$NAME.dump" > /dev/null && rm "$NAME.dump"
+          echo "SAFETY=$NAME.7z" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        if: inputs.target == 'LIVE site'
+        with:
+          name: safety-backup
+          path: ${{ env.SAFETY }}
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Restore
+        run: |
+          docker run --rm --network host -v "$PWD:/w" -w /w -e TARGET_URL -e DUMP "$PGIMAGE" \
+            sh -c 'sh scripts/db/restore.sh "$DUMP" "$TARGET_URL"' | tee counts.txt
+          {
+            echo "### Restored $(basename "$DUMP") into the $TARGET"
+            echo '```'; tail -n +2 counts.txt; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
