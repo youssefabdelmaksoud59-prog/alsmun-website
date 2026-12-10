@@ -50,6 +50,10 @@ Next.js 15 (App Router, server actions) · TypeScript · PostgreSQL with Prisma 
 6. **Owner and secretariat codes.** Open `https://your-site/setup` and choose both. The page locks itself once the owner code exists.
 7. **Set up.** Signed in as owner, in *Secretariat → Access codes*, give each committee a chair code and hand them to the chairs. Fix committee full names and topics under *Committees*, and enter the schedule. Chairs then paste their delegation roster under *Delegations & topics*.
 
+**Automatic deploys.** `.github/workflows/deploy.yml` puts `main` live after the CI tests pass on it (or by hand: *Actions → Deploy to live site → Run workflow*). It needs one repository secret, `VERCEL_TOKEN`, made at vercel.com/account/settings/tokens. Only `main` deploys, so a branch's migrations never reach the live database.
+
+**Error tracking.** Errors from the live site (pages, server actions, API routes and phones' browsers) go to [Sentry](https://sentry.io) once `NEXT_PUBLIC_SENTRY_DSN` is set in Vercel for Production and the site is redeployed. Previews and test copies send nothing. Optional: `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` and `SENTRY_PROJECT` give readable stack traces for browser errors.
+
 Using a database from somewhere else? Set `DATABASE_URL` to its connection string (and `DATABASE_URL_UNPOOLED` to a direct, non-pooled one if `DATABASE_URL` goes through a pooler).
 
 **Self-hosting instead:** `docker build -t alsmun .` then run it with the same environment variables. The container applies migrations on start.
